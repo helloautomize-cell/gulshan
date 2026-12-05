@@ -8,9 +8,14 @@ import Cf from "@/components/Cf";
 import { Gallery } from "@/components/page/Kit";
 import OpenStatus from "@/components/OpenStatus";
 import PageFx from "@/components/PageFx";
+import JsonLd from "@/components/JsonLd";
 import { SceneArt } from "./SceneArt";
 import Scenes from "./Scenes";
 import { Signs, Rooms, Myths, RelatedTrack, Pace, Balance, Aftercare, GuideToc } from "./Interactive";
+import { breadcrumbNode, faqNode, graph, medicalWebpageNode, procedureNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { gitDate } from "@/lib/seo/gitdate";
+import { TREATMENT_CONTENT_FILES } from "@/lib/seo/content-files";
 
 const T = ({ h }: { h: H3 }) => <>{h[0]}<em>{h[1]}</em>{h[2]}</>;
 const Arr = () => <span className="ic"><svg className="i"><use href="#i-ar" /></svg></span>;
@@ -26,16 +31,29 @@ function GuideBlock({ b }: { b: Block }) {
 export default function TreatmentPage({ t }: { t: Treatment }) {
   const item = bySlug(t.slug)!;
   const frames = t.hero.disc.frames;
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "MedicalWebPage", name: t.title, url: `${site.url}/${t.slug}/`, about: { "@type": "MedicalProcedure", name: item.name }, reviewedBy: { "@type": "Person", name: site.doctor.name }, publisher: { "@id": site.url + "/#clinic" } },
-      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" }, { "@type": "ListItem", position: 2, name: "Treatments", item: site.url + "/treatments/" }, { "@type": "ListItem", position: 3, name: t.crumb }] },
-    ],
-  };
+  const url = abs(href(t.slug));
+  const modified = gitDate(TREATMENT_CONTENT_FILES[t.slug] ?? "");
+  const ld = graph(
+    medicalWebpageNode({
+      url,
+      name: t.title,
+      description: t.description,
+      image: abs(t.hero.img),
+      procedure: true,
+      dateModified: modified,
+      citations: t.sources,
+    }),
+    procedureNode(t, item),
+    faqNode(url, t.faq.items),
+    breadcrumbNode(url, [
+      { name: "Home", url: abs("/") },
+      { name: "Treatments", url: abs("/treatments/") },
+      { name: t.crumb },
+    ]),
+  );
   return (
     <main id="top">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd graph={ld} />
       <nav className="crumbs g" aria-label="Breadcrumb"><div className="w"><Link href="/">Home</Link><span>/</span><Link href="/treatments/">Treatments</Link><span>/</span><b>{t.crumb}</b></div></nav>
 
       <section className="rc-hero g">

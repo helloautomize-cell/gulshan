@@ -1,6 +1,6 @@
 ---
 title: "Appointments, cancellations and refunds | Ritual Dentistry"
-url: "/appointments-cancellations/"
+url: "/appointments-policy/"
 description: "How to book, change or cancel an appointment at Ritual Dentistry, Pitampura, and the refund and cancellation policy."
 group: "Legal and trust"
 reviewer: ""

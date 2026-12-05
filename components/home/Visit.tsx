@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { site } from "@/lib/site-config";
 import LazyMap from "@/components/LazyMap";
 import OpenStatus from "@/components/OpenStatus";

@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-
 export default function Steps() {
   return (
 <section className="band alt g" id="steps">

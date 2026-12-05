@@ -3,20 +3,42 @@ import { site } from "@/lib/site-config";
 import { TREATMENTS, href } from "@/lib/treatments";
 import PageFx from "@/components/PageFx";
 import HubGrid from "@/components/page/HubGrid";
-import { Crumbs, Head, PHero, Guide, Faq, Cta, ld } from "@/components/page/Kit";
+import { Crumbs, Head, PHero, Guide, Faq, Cta } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbNode, collectionNode, faqNode, graph } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Dental Treatments in Pitampura, Delhi",
   description: "All 13 treatments at Ritual Dentistry, Pitampura: check-ups, cleaning, gum care, root canals, crowns, implants, braces, kids dentistry, whitening, cosmetic care and full mouth rehabilitation.",
-  alternates: { canonical: "/treatments/" },
-};
+  path: "/treatments/",
+});
 
 const BOOK = "Hello Ritual Dentistry, I am not sure which treatment I need. Can I book a check-up?";
+const TREATMENT_FAQS = [
+  { q: "I do not know what treatment I need. Where do I start?", a: "Book a check-up. Dr. Smita will listen, examine your teeth and explain what she finds and the options, in plain language, before anything is decided." },
+  { q: "Do you offer all of these treatments at the clinic?", a: "Yes, all 13 treatments on this page are offered at the Pitampura clinic. If a case needs a specialist, we will explain why and arrange a referral." },
+  { q: "Will I know the cost before treatment?", a: "Yes. Every option is given with its expected visits and cost in writing, before you agree to anything." },
+  { q: "Can treatment be done in stages?", a: "Yes. Larger plans are often split into phases to suit your time and budget, with each phase complete on its own." },
+  { q: "Do you see children?", a: "Yes. Children are welcome from their first tooth, with a parent in the room for every visit." },
+  { q: "How do I book?", a: "Message the clinic on WhatsApp or call during opening hours. The team will confirm a time that suits you." },
+];
+
 
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "CollectionPage", name: "Dental treatments at Ritual Dentistry", url: `${site.url}/treatments/`, hasPart: TREATMENTS.map((t) => ({ "@type": "MedicalWebPage", name: t.name, url: site.url + href(t.slug) })) })}
+      <JsonLd graph={graph(
+        collectionNode({
+          url: abs("/treatments/"),
+          name: "Dental treatments at Ritual Dentistry",
+          description: "All 13 dental treatments offered at Ritual Dentistry in Pitampura, Delhi.",
+          items: TREATMENTS.map((t) => ({ name: t.name, url: abs(href(t.slug)) })),
+        }),
+        faqNode(abs("/treatments/"), TREATMENT_FAQS),
+        breadcrumbNode(abs("/treatments/"), [{ name: "Home", url: abs("/") }, { name: "Treatments" }]),
+      )} />
       <Crumbs items={[["Treatments"]]} />
       <PHero lab="Treatments · Pitampura, Delhi" h1={["Thirteen treatments, one ", "careful", " way of working."]} lead="From a first check-up to rebuilding a whole mouth, every treatment at Ritual Dentistry follows the same rhythm: listen first, examine carefully, explain the options in plain language and put the plan in writing before anything begins. Use this page to find what you need, or start with what is bothering you." img="/img/operatory.webp" alt="Treatment room at Ritual Dentistry" icon="t-gen" book={BOOK}
         facts={[{ dt: "Treatments", dd: "13 under one roof" }, { dt: "Every plan", dd: "Written first" }, { dt: "Hours", dd: "Mon to Sat, 10 to 8" }, { dt: "Booking", dd: "WhatsApp or call" }]} />
@@ -70,14 +92,7 @@ export default function Page() {
           ] },
         ]} />
 
-      <Faq h={["Treatment ", "questions", "."]} ask={BOOK} items={[
-        { q: "I do not know what treatment I need. Where do I start?", a: "Book a check-up. Dr. Smita will listen, examine your teeth and explain what she finds and the options, in plain language, before anything is decided." },
-        { q: "Do you offer all of these treatments at the clinic?", a: "Yes, all 13 treatments on this page are offered at the Pitampura clinic. If a case needs a specialist, we will explain why and arrange a referral." },
-        { q: "Will I know the cost before treatment?", a: "Yes. Every option is given with its expected visits and cost in writing, before you agree to anything." },
-        { q: "Can treatment be done in stages?", a: "Yes. Larger plans are often split into phases to suit your time and budget, with each phase complete on its own." },
-        { q: "Do you see children?", a: "Yes. Children are welcome from their first tooth, with a parent in the room for every visit." },
-        { q: "How do I book?", a: "Message the clinic on WhatsApp or call during opening hours. The team will confirm a time that suits you." },
-      ]} />
+      <Faq h={["Treatment ", "questions", "."]} ask={BOOK} items={TREATMENT_FAQS} />
 
       <Cta alt lab="Still deciding?" h={["Start with a ", "check-up", "."]} p="Tell us what you are feeling or what you would like to change. The clinic will suggest where to start and confirm a time." book={BOOK} />
       <PageFx />

@@ -1,14 +1,49 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site-config";
 import { PAGES } from "@/content/treatments";
 import { LIVE } from "@/content/blog";
+import { SITE_URL, abs } from "@/lib/seo/url";
+import { gitDate } from "@/lib/seo/gitdate";
+import { TREATMENT_CONTENT_FILES } from "@/lib/seo/content-files";
 
-const STATIC = ["", "treatments", "dr-smita-saraf", "book", "plan-your-visit", "visiting-from-outside-delhi", "blog", "privacy", "terms", "medical-disclaimer", "editorial-policy", "patient-rights", "appointments-policy", "accessibility"];
+const STATIC: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"], string][] = [
+  ["/", 1.0, "weekly", "app/page.tsx"],
+  ["/treatments/", 0.9, "monthly", "app/treatments/page.tsx"],
+  ["/dr-smita-saraf/", 0.8, "yearly", "app/dr-smita-saraf/page.tsx"],
+  ["/book/", 0.8, "yearly", "app/book/page.tsx"],
+  ["/plan-your-visit/", 0.8, "yearly", "app/plan-your-visit/page.tsx"],
+  ["/visiting-from-outside-delhi/", 0.7, "monthly", "app/visiting-from-outside-delhi/page.tsx"],
+  ["/blog/", 0.7, "weekly", "app/blog/page.tsx"],
+  ["/privacy/", 0.2, "yearly", "content/legal/privacy.md"],
+  ["/terms/", 0.2, "yearly", "content/legal/terms.md"],
+  ["/medical-disclaimer/", 0.3, "yearly", "content/legal/medical-disclaimer.md"],
+  ["/editorial-policy/", 0.3, "yearly", "content/legal/editorial-policy.md"],
+  ["/patient-rights/", 0.3, "yearly", "content/legal/patient-rights.md"],
+  ["/appointments-policy/", 0.3, "yearly", "content/legal/appointments-policy.md"],
+  ["/accessibility/", 0.2, "yearly", "content/legal/accessibility.md"],
+];
+
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const languages = (url: string) => ({ "en-IN": url, "x-default": url });
+  const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"], file?: string, images?: string[]): MetadataRoute.Sitemap[number] => {
+    const url = `${SITE_URL}${path}`;
+    const lastModified = file ? gitDate(file) : undefined;
+    return {
+      url,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency,
+      priority,
+      alternates: { languages: languages(url) },
+      ...(images?.length ? { images } : {}),
+    };
+  };
+
   return [
-    ...STATIC.map((s) => ({ url: `${site.url}/${s ? s + "/" : ""}`, priority: s === "" ? 1 : 0.6 })),
-    ...PAGES.map((p) => ({ url: `${site.url}/${p.slug}/`, priority: 0.8 })),
-    ...LIVE.map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: p.updated ?? p.published, priority: 0.5 })),
+    ...STATIC.map(([path, priority, frequency, file]) => entry(path, priority, frequency, file)),
+    ...PAGES.map((p) => entry(`/${p.slug}/`, 0.9, "monthly", TREATMENT_CONTENT_FILES[p.slug], [abs(p.hero.img)])),
+    ...LIVE.map((p) => {
+      const e = entry(`/blog/${p.slug}/`, 0.7, "monthly", undefined, p.hero.img ? [abs(p.hero.img)] : undefined);
+      return { ...e, lastModified: p.updated ?? p.published };
+    }),
   ];
 }

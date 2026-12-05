@@ -1,20 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site } from "@/lib/site-config";
 import { bySlug, href } from "@/lib/treatments";
 import Cf from "@/components/Cf";
 import PageFx from "@/components/PageFx";
 import Doctor from "@/components/home/Doctor";
 import { Rooms, RelatedTrack } from "@/components/treatment/Interactive";
-import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, ld } from "@/components/page/Kit";
+import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { IDS, breadcrumbNode, faqNode, graph, ref, webpageNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Dr. Smita Saraf, Dentist in Pitampura",
   description: "Meet Dr. Smita Saraf, founder of Ritual Dentistry in Pitampura, Delhi. Her approach to care, her special focus on full mouth rehabilitation, implants and smile design, and what a visit with her is like.",
-  alternates: { canonical: "/dr-smita-saraf/" },
-};
+  path: "/dr-smita-saraf/",
+});
 
 const BOOK = "Hello Ritual Dentistry, I would like to book a consultation with Dr. Smita.";
+const DOCTOR_FAQS = [
+  { q: "Will I see Dr. Smita herself?", a: "Consultations and treatment plans are led by Dr. Smita. If a visiting specialist is involved in your care, you will be told in advance." },
+  { q: "What is Dr. Smita's special focus?", a: "Full mouth rehabilitation, along with implants and smile design. She also provides everyday care for families." },
+  { q: "Which languages does she speak?", a: "Hindi and English. Explanations are given in whichever you are more comfortable with." },
+  { q: "Does she treat children?", a: "Yes. Children are welcome from their first tooth, with a parent in the room for every visit." },
+  { q: "I am nervous about dentists. Can I tell her?", a: "Please do. Mention it when you book or at the start of your visit. You can agree a signal to pause, and nothing starts until you are ready." },
+  { q: "Can I get a second opinion on a plan from another clinic?", a: "Yes. Bring your X-rays and the plan you were given. Dr. Smita will examine you and explain her view honestly." },
+];
+
 const FOCUS: [string, string][] = [
   ["full-mouth-rehabilitation-pitampura", "Her special focus: the whole bite, planned as one."],
   ["dental-implants-pitampura", "Planned from scans, placed with care."],
@@ -27,7 +39,18 @@ const RL: [string, string][] = [["#AD4426", "#fff"], ["#3A2A23", "#FBF1EA"], ["#
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "Person", name: site.doctor.name, jobTitle: "Dentist", worksFor: { "@id": site.url + "/#clinic" }, url: site.url + site.doctor.slug, image: site.url + "/img/dr-smita.webp", knowsAbout: ["Full mouth rehabilitation", "Dental implants", "Smile design", "Root canal treatment"] })}
+      <JsonLd graph={graph(
+        webpageNode({
+          url: abs("/dr-smita-saraf/"),
+          name: "Dr. Smita Saraf, Dentist in Pitampura",
+          description: "Profile of Dr. Smita Saraf, founder and dentist at Ritual Dentistry in Pitampura, Delhi.",
+          type: "ProfilePage",
+          image: abs("/img/dr-smita.webp"),
+          extra: { mainEntity: ref(IDS.dentist) },
+        }),
+        faqNode(abs("/dr-smita-saraf/"), DOCTOR_FAQS),
+        breadcrumbNode(abs("/dr-smita-saraf/"), [{ name: "Home", url: abs("/") }, { name: "Dr. Smita Saraf" }]),
+      )} />
       <Crumbs items={[["Dr. Smita Saraf"]]} />
       <PHero lab="Meet your dentist" h1={["Dr. Smita Saraf, and why the first ten minutes are ", "yours", "."]} lead="Dr. Smita founded Ritual Dentistry so that families in Pitampura could have their teeth looked after without being hurried. She listens before deciding, explains with photos of your own teeth, and puts every plan in writing. Her special focus is full mouth rehabilitation, rebuilding worn, broken or missing teeth as one planned sequence." img="/img/dr-smita.webp" alt="Dr. Smita Saraf, founder of Ritual Dentistry" icon="t-smile" book={BOOK}
         facts={[{ dt: "Focus", dd: "Full mouth care" }, { dt: "Qualification", dd: "BDS, 2011" }, { dt: "Registration", dd: "DSDC A-14783" }, { dt: "Languages", dd: <>Hindi, English <Cf>CONFIRM</Cf></> }]} />
@@ -110,14 +133,7 @@ export default function Page() {
         </RelatedTrack>
       </section>
 
-      <Faq alt h={["About ", "Dr. Smita", "."]} ask={BOOK} items={[
-        { q: "Will I see Dr. Smita herself?", a: "Consultations and treatment plans are led by Dr. Smita. If a visiting specialist is involved in your care, you will be told in advance." },
-        { q: "What is Dr. Smita's special focus?", a: "Full mouth rehabilitation, along with implants and smile design. She also provides everyday care for families." },
-        { q: "Which languages does she speak?", a: "Hindi and English. Explanations are given in whichever you are more comfortable with." },
-        { q: "Does she treat children?", a: "Yes. Children are welcome from their first tooth, with a parent in the room for every visit." },
-        { q: "I am nervous about dentists. Can I tell her?", a: "Please do. Mention it when you book or at the start of your visit. You can agree a signal to pause, and nothing starts until you are ready." },
-        { q: "Can I get a second opinion on a plan from another clinic?", a: "Yes. Bring your X-rays and the plan you were given. Dr. Smita will examine you and explain her view honestly." },
-      ]} />
+      <Faq alt h={["About ", "Dr. Smita", "."]} ask={BOOK} items={DOCTOR_FAQS} />
 
       <Cta lab="Ready to meet her?" h={["Book a ", "consultation", " with Dr. Smita."]} p="Message us with a line about what you need. The clinic will confirm a time for your first visit." book={BOOK} />
       <PageFx />

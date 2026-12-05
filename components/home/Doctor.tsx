@@ -28,7 +28,7 @@ export default function Doctor() {
 <div><span>ii.</span><b>Say it plainly</b><p>No jargon. Drawings and photos of your own teeth.</p></div>
 <div><span>iii.</span><b>Go at your pace</b><p>A good plan is one you fully understand.</p></div>
 </div>
-<div className="letter rv">"Every patient deserves a healthy, confident smile, and the time to understand how to get there."<span className="sig">Dr. Smita Saraf</span><svg viewBox="0 0 150 44" aria-hidden="true"><path d="M6 30c10-22 18-24 16-6s8-16 14-10-2 18 6 12 10-14 16-10-4 14 4 12 12-12 20-10 6 8 14 6 14-6 22-8 14 0 24-2"/></svg></div>
+<div className="letter rv">&ldquo;Every patient deserves a healthy, confident smile, and the time to understand how to get there.&rdquo;<span className="sig">Dr. Smita Saraf</span><svg viewBox="0 0 150 44" aria-hidden="true"><path d="M6 30c10-22 18-24 16-6s8-16 14-10-2 18 6 12 10-14 16-10-4 14 4 12 12-12 20-10 6 8 14 6 14-6 22-8 14 0 24-2"/></svg></div>
 </div>
 </div>
 </div>

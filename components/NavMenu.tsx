@@ -21,8 +21,8 @@ export default function NavMenu() {
   const path = usePathname();
   const wrap = useRef<HTMLDivElement>(null);
   const t = useRef<number>(0);
-  useEffect(() => setReady(true), []);
-  useEffect(() => { setOpen(false); setMob(false); }, [path]);
+  useEffect(() => { const id = window.setTimeout(() => setReady(true), 0); return () => window.clearTimeout(id); }, []);
+  useEffect(() => { const id = window.setTimeout(() => { setOpen(false); setMob(false); }, 0); return () => window.clearTimeout(id); }, [path]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMob(false); } };
     const c = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false); };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import Story from "@/components/home/Story";
 import Inside from "@/components/home/Inside";
@@ -8,15 +9,28 @@ import Clinic from "@/components/home/Clinic";
 import Doctor from "@/components/home/Doctor";
 import Steps from "@/components/home/Steps";
 import Library from "@/components/home/Library";
-import Faq from "@/components/home/Faq";
+import Faq, { HOME_FAQS } from "@/components/home/Faq";
 import Cta from "@/components/home/Cta";
 import Visit from "@/components/home/Visit";
 import { Numbers } from "@/components/page/Kit";
 import HomeFx from "@/components/home/HomeFx";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo/meta";
+import { abs } from "@/lib/seo/url";
+import { faqNode, graph, webpageNode } from "@/lib/seo/schema";
+
+export const metadata: Metadata = pageMeta({
+  title: "Dentist in Pitampura, Delhi",
+  description: "Ritual Dentistry is Dr. Smita Saraf's family and restorative dental clinic in Pitampura, Delhi. Time to talk, a careful exam and a written plan before any treatment.",
+  path: "/",
+});
+
+const HOME_DESC = "Family and restorative dental clinic in Pitampura, Delhi, led by Dr. Smita Saraf. Careful examinations, clear options and written treatment plans.";
 
 export default function Home() {
   return (
     <main id="top">
+      <JsonLd graph={graph(webpageNode({ url: abs("/"), name: "Dentist in Pitampura, Delhi", description: HOME_DESC }), faqNode(abs("/"), HOME_FAQS))} />
       <Hero /><Story /><Inside /><Finder /><Why /><Treatments /><Clinic /><Doctor />
       <Numbers lab="Ritual Dentistry in numbers" h={["Fifteen years of ", "steady", " hands."]} items={[
         { n: 15, suf: "yrs", k: "Experience", p: "Dr. Smita has been practising dentistry since 2011." },

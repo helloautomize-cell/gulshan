@@ -11,7 +11,7 @@ export default function Hero() {
 <div>
 <OpenStatus id="status" />
 <h1>Dentistry, done as a <em>ritual</em>, not a <span className="sq">rush.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 80 6, 200 4, 296 16"/></svg></span></h1>
-<p className="lead">Ritual Dentistry is Dr. Smita Saraf's clinic in Pitampura. Every visit starts with time to talk, a careful look at your teeth and gums, and a plan written down before anything begins. For children, parents and grandparents.</p>
+<p className="lead">Ritual Dentistry is Dr. Smita Saraf&rsquo;s clinic in Pitampura. Every visit starts with time to talk, a careful look at your teeth and gums, and a plan written down before anything begins. For children, parents and grandparents.</p>
 <div className="btns">
 <a className="btn p" href={wa('Hello Ritual Dentistry, I would like to request an appointment.')} target="_blank" rel="noopener">Book on WhatsApp<span className="ic"><svg className="i"><use href="#i-ar"/></svg></span></a>
 <a className="btn s" href={site.phone.tel}><svg className="i"><use href="#i-ph"/></svg>Call +91 11 4709 5030</a>

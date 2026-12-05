@@ -3,20 +3,42 @@ import { site } from "@/lib/site-config";
 import { LIVE, TOPICS } from "@/content/blog";
 import PageFx from "@/components/PageFx";
 import BlogGrid from "@/components/blog/BlogGrid";
-import { Crumbs, Head, PHero, Guide, Faq, Cta, ld } from "@/components/page/Kit";
+import { Crumbs, Head, PHero, Guide, Faq, Cta } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { blogNode, breadcrumbNode, collectionNode, faqNode, graph } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Dental Health Guides",
   description: "Plain-language dental guides from Ritual Dentistry, Pitampura, written and reviewed by Dr. Smita Saraf: everyday care, saving and replacing teeth, children's teeth, appearance and planning your visit.",
-  alternates: { canonical: "/blog/" },
-};
+  path: "/blog/",
+});
 
 const ASK = "Hello Ritual Dentistry, I have a dental question I would like answered.";
+const BLOG_FAQS = [
+  { q: "Who writes the guides?", a: `Each guide is written for patients and reviewed by ${site.doctor.name} before it is published.` },
+  { q: "Can a guide tell me what treatment I need?", a: "No. Guides explain options in general. Only an examination can tell what applies to you." },
+  { q: "How often are guides updated?", a: "Each guide is reviewed at least once a year, and sooner if guidance changes. The review date is shown on every guide." },
+  { q: "When will the first guides be published?", a: "The first guides are being written now. Until then, you can ask your question directly on WhatsApp." },
+  { q: "Can I suggest a topic?", a: "Yes. Send your question on WhatsApp. Common questions are written about first." },
+];
+
 
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "Blog", name: "Ritual Dentistry guides", url: `${site.url}/blog/`, publisher: { "@id": site.url + "/#clinic" }, blogPost: LIVE.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}/`, datePublished: p.published })) })}
+      <JsonLd graph={graph(
+        collectionNode({
+          url: abs("/blog/"),
+          name: "Dental health guides",
+          description: "Plain-language dental guides written and reviewed by Dr. Smita Saraf.",
+          items: LIVE.length ? LIVE.map((p) => ({ name: p.title, url: abs(`/blog/${p.slug}/`) })) : undefined,
+        }),
+        blogNode(abs("/blog/"), LIVE.map((p) => ({ title: p.title, url: abs(`/blog/${p.slug}/`), published: p.published }))),
+        faqNode(abs("/blog/"), BLOG_FAQS),
+        breadcrumbNode(abs("/blog/"), [{ name: "Home", url: abs("/") }, { name: "Guides" }]),
+      )} />
       <Crumbs items={[["Guides"]]} />
       <PHero lab="Guides · Written by a dentist" h1={["Dental questions, answered ", "plainly", "."]} lead={`Clear, careful guides to the questions patients ask most at Ritual Dentistry, written and reviewed by ${site.doctor.name}. No jargon, no sales lines, and every guide lists the sources it relies on. New guides are being written now; until they are live, you can ask your question directly on WhatsApp.`} img="/img/consult.webp" alt="Consultation room at Ritual Dentistry where treatment is explained" icon="s-plan" book={ASK}
         facts={[{ dt: "Written by", dd: site.doctor.name }, { dt: "Topics", dd: `${TOPICS.length} care areas` }, { dt: "Every guide", dd: "Sources listed" }, { dt: "Reviewed", dd: "At least yearly" }]} />
@@ -79,13 +101,7 @@ export default function Page() {
           ] },
         ]} />
 
-      <Faq alt h={["About our ", "guides", "."]} ask={ASK} items={[
-        { q: "Who writes the guides?", a: `Each guide is written for patients and reviewed by ${site.doctor.name} before it is published.` },
-        { q: "Can a guide tell me what treatment I need?", a: "No. Guides explain options in general. Only an examination can tell what applies to you." },
-        { q: "How often are guides updated?", a: "Each guide is reviewed at least once a year, and sooner if guidance changes. The review date is shown on every guide." },
-        { q: "When will the first guides be published?", a: "The first guides are being written now. Until then, you can ask your question directly on WhatsApp." },
-        { q: "Can I suggest a topic?", a: "Yes. Send your question on WhatsApp. Common questions are written about first." },
-      ]} />
+      <Faq alt h={["About our ", "guides", "."]} ask={ASK} items={BLOG_FAQS} />
 
       <Cta lab="Rather ask than read?" h={["Ask Dr. Smita's ", "team", "."]} p="Message us with your question. For anything that needs an examination, the clinic will suggest booking a visit." book={ASK} />
       <PageFx />

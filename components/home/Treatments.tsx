@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { Acc } from "./TreatmentsList";
 
 export default function Treatments() {
@@ -32,7 +31,7 @@ export default function Treatments() {
 <h3 id="svname">General <em>dentistry</em></h3>
 <p id="svline">Check-ups, fillings and advice for the whole family, at a pace that lets you ask questions.</p>
 <div className="bda"><div><b>Before</b><span id="svb">Talk and exam</span></div><div><b>During</b><span id="svd">Cleaning or filling</span></div><div><b>After</b><span id="sva">Six-month recall</span></div></div>
-<small>A typical path. Every patient's plan is made for them.</small>
+<small>A typical path. Every patient&rsquo;s plan is made for them.</small>
 </aside>
 <div className="acc" id="acc"><Acc /></div>
 </div>

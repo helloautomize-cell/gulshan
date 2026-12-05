@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site-config";
 import PageFx from "@/components/PageFx";
 import { Aftercare } from "@/components/treatment/Interactive";
-import { Crumbs, Head, PHero, Guide, Faq, Cta, Tick, ld } from "@/components/page/Kit";
+import { Crumbs, Head, PHero, Guide, Faq, Cta, Tick } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { IDS, breadcrumbNode, faqNode, graph, ref, webpageNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Visiting From Outside Delhi",
+export const metadata: Metadata = pageMeta({
+  title: "Visiting Ritual Dentistry From Outside Delhi",
   description: "Travelling to Ritual Dentistry in Pitampura from Gurugram, Noida, Ghaziabad, Faridabad, Sonipat or further away: how treatment is planned around your trips, what to send in advance and how many visits to expect.",
-  alternates: { canonical: "/visiting-from-outside-delhi/" },
-};
+  path: "/visiting-from-outside-delhi/",
+  fallbacks: ["Visiting From Outside Delhi"],
+});
 
 const BOOK = "Hello Ritual Dentistry, I am travelling from outside Delhi and would like to plan a visit.";
 const Line = () => <svg className="rl-line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 40 C60 10 120 56 180 30 S270 20 320 34" /></svg>;
@@ -16,7 +21,17 @@ const Line = () => <svg className="rl-line" viewBox="0 0 300 60" preserveAspectR
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "WebPage", name: "Visiting Ritual Dentistry from outside Delhi", url: `${site.url}/visiting-from-outside-delhi/`, about: { "@id": site.url + "/#clinic" } })}
+      <JsonLd graph={graph(
+        webpageNode({ url: abs("/visiting-from-outside-delhi/"), name: "Visiting Ritual Dentistry from outside Delhi", description: "How dental treatment at Ritual Dentistry is planned for patients travelling from outside Delhi.", extra: { mainEntity: ref(IDS.clinic) } }),
+        faqNode(abs("/visiting-from-outside-delhi/"), [
+          { q: "Can you plan my treatment before I travel?", a: "Not fully. A diagnosis needs an examination. But a message in advance lets the clinic prepare and tell you what the first visit can include." },
+          { q: "How many trips will I need?", a: "It depends on the treatment. Simple care may need one trip; crowns and veneers usually two; implants and full mouth work several over months." },
+          { q: "Can several treatments be done in one day?", a: "Often, yes, if it is safe and comfortable for you. Longer appointments can be arranged for patients who travel." },
+          { q: "What if a temporary breaks when I am home?", a: "Message the clinic. A local dentist can usually re-cement or repair a temporary, and the clinic can explain what was done." },
+          { q: "Do you see patients from outside India?", a: "Yes. The same planning applies. Allow enough time in Delhi for healing and lab steps, and discuss your dates before booking flights." },
+        ]),
+        breadcrumbNode(abs("/visiting-from-outside-delhi/"), [{ name: "Home", url: abs("/") }, { name: "Plan your visit", url: abs("/plan-your-visit/") }, { name: "From outside Delhi" }]),
+      )} />
       <Crumbs items={[["Plan your visit", "/plan-your-visit/"], ["From outside Delhi"]]} />
       <PHero lab="Travelling to us" h1={["Coming from further away? We plan around your ", "trips", "."]} lead="Patients travel to Ritual Dentistry from across the NCR and beyond, often for implants, full mouth rehabilitation or a smile makeover. When you are travelling, every visit should count. We plan the sequence of treatment around fewer, well-prepared trips, and tell you honestly which steps need time between them." img="/img/lounge.webp" alt="Lounge seating at Ritual Dentistry" icon="t-full" book={BOOK}
         facts={[{ dt: "Before you travel", dd: "Plan by WhatsApp" }, { dt: "Visits", dd: "Grouped where safe" }, { dt: "Between trips", dd: "Temporaries and check-ins" }, { dt: "Nearest metro", dd: site.metro[0].name }]} />

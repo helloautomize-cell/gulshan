@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { CList } from "./FinderList";
 
 export default function Finder() {

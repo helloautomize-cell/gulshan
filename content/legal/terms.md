@@ -1,6 +1,6 @@
 ---
 title: "Terms of use | Ritual Dentistry"
-url: "/terms-of-use/"
+url: "/terms/"
 description: "The terms for using the Ritual Dentistry website, covering the information on it, your use of it, and links to other sites."
 group: "Legal and trust"
 reviewer: ""

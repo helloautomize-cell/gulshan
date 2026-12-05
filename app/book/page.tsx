@@ -6,18 +6,35 @@ import OpenStatus from "@/components/OpenStatus";
 import Visit from "@/components/home/Visit";
 import BookForm from "@/components/page/BookForm";
 import { Aftercare } from "@/components/treatment/Interactive";
-import { Crumbs, Head, Guide, Faq, T, Tick, ld } from "@/components/page/Kit";
+import { Crumbs, Head, Guide, Faq, T, Tick } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { IDS, breadcrumbNode, faqNode, graph, ref, webpageNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Book an Appointment",
+export const metadata: Metadata = pageMeta({
+  title: "Book a Dental Appointment in Pitampura",
   description: "Request an appointment at Ritual Dentistry, Pitampura, on WhatsApp or by phone. Choose a reason and preferred time, and the clinic confirms your slot during opening hours.",
-  alternates: { canonical: "/book/" },
-};
+  path: "/book/",
+  fallbacks: ["Book an Appointment"],
+});
+
+const BOOK_FAQ_SCHEMA = [
+  { q: "How quickly will the clinic reply?", a: "During opening hours, Monday to Saturday from 10 am to 8 pm. Messages sent outside those hours are answered the next working day." },
+  { q: "Can I book for a family member?", a: "Yes. Choose 'A family member' or 'My child' in the form, and include their name in the note." },
+  { q: "Do you take walk-ins?", a: "Appointments are preferred so you are not kept waiting. For severe pain, call the clinic and the team will try to fit you in." },
+  { q: "Are you open on Sundays?", a: "Sundays are by appointment only. Mention Sunday in your message and the clinic will tell you what is possible." },
+  { q: "Is my information stored by this website?", a: "No. The form only prepares a WhatsApp message on your device. Nothing is saved or sent until you press send in WhatsApp." },
+];
 
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "ContactPage", name: "Book an appointment at Ritual Dentistry", url: `${site.url}/book/`, mainEntity: { "@id": site.url + "/#clinic" } })}
+      <JsonLd graph={graph(
+        webpageNode({ url: abs("/book/"), name: "Book a dental appointment at Ritual Dentistry", description: "Request an appointment at Ritual Dentistry in Pitampura by WhatsApp or phone.", type: "ContactPage", extra: { mainEntity: ref(IDS.clinic) } }),
+        faqNode(abs("/book/"), BOOK_FAQ_SCHEMA),
+        breadcrumbNode(abs("/book/"), [{ name: "Home", url: abs("/") }, { name: "Book a visit" }]),
+      )} />
       <Crumbs items={[["Book a visit"]]} />
 
       <section className="rc-hero g" style={{ paddingBottom: 24 }}>

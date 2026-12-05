@@ -6,14 +6,17 @@ import type { ReactNode } from "react";
 import Cf from "@/components/Cf";
 import PageFx from "@/components/PageFx";
 import { GuideToc } from "@/components/treatment/Interactive";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbNode, graph, webpageNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
 
 /** Legal and trust pages: plain Markdown in content/legal, rendered with the guide layout. */
 type Doc = { meta: Record<string, string>; title: string; blocks: string[] };
 function load(slug: string): Doc {
   const raw = readFileSync(join(process.cwd(), "content/legal", slug + ".md"), "utf8");
-  const fm = raw.match(/^---\n([\s\S]*?)\n---\n/);
+  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   const meta: Record<string, string> = {};
-  fm?.[1].split("\n").forEach((l) => { const m = l.match(/^(\w+):\s*"?(.*?)"?$/); if (m) meta[m[1]] = m[2]; });
+  fm?.[1].split("\n").forEach((l) => { const m = l.match(/^(\w+):\s*"?(.*?)"?\s*$/); if (m) meta[m[1]] = m[2]; });
   const body = raw.slice(fm ? fm[0].length : 0).trim();
   const blocks = body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const h1 = blocks.find((b) => b.startsWith("# "))!;
@@ -21,7 +24,14 @@ function load(slug: string): Doc {
 }
 export function legalMeta(slug: string): Metadata {
   const d = load(slug);
-  return { title: { absolute: d.meta.title }, description: d.meta.description, alternates: { canonical: `/${slug}/` } };
+  const canonical = `/${slug}/`;
+  return {
+    title: { absolute: d.meta.title },
+    description: d.meta.description,
+    alternates: { canonical, languages: { "en-IN": canonical, "x-default": canonical } },
+    openGraph: { type: "website", title: d.meta.title, description: d.meta.description, url: canonical, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: d.meta.title }] },
+    twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description, images: ["/opengraph-image"] },
+  };
 }
 
 /** Inline: **bold**, *italic*, [text](url), <span class="cf">..</span> */
@@ -60,8 +70,13 @@ export default function LegalPage({ slug }: { slug: string }) {
     return <p key={i}>{inl(b)}</p>;
   };
   const [h, em] = [d.title.replace(/\*(.+?)\*\.?/, "").trim(), d.title.match(/\*(.+?)\*/)?.[1]];
+  const url = abs(`/${slug}/`);
   return (
     <main id="top">
+      <JsonLd graph={graph(
+        webpageNode({ url, name: d.meta.title, description: d.meta.description, dateModified: d.meta.lastReviewed }),
+        breadcrumbNode(url, [{ name: "Home", url: abs("/") }, { name: d.meta.title.split(" | ")[0] }]),
+      )} />
       <nav className="crumbs g" aria-label="Breadcrumb"><div className="w"><Link href="/">Home</Link><span>/</span><b>{d.meta.title.split(" | ")[0]}</b></div></nav>
       <section className="g legal-hero"><div className="w"><span className="lab">Legal and trust</span><h1>{h} {em && <em>{em}</em>}.</h1></div></section>
       <section className="band g" style={{ paddingTop: 24 }}>

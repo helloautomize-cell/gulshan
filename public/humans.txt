@@ -1,0 +1,11 @@
+/* TEAM */
+Dentist and medical reviewer: Dr. Smita Saraf, BDS
+Clinic: Ritual Dentistry, Pitampura, Delhi
+Powered by: Automize Media Labs
+Site: https://www.automizemedialabs.com/
+
+/* SITE */
+Framework: Next.js
+Language: en-IN
+LLM guide: /llms.txt
+Full LLM content: /llms-full.txt

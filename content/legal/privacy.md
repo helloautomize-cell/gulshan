@@ -1,6 +1,6 @@
 ---
 title: "Privacy policy | Ritual Dentistry"
-url: "/privacy-policy/"
+url: "/privacy/"
 description: "How Ritual Dentistry collects, uses and protects personal data, under the Digital Personal Data Protection Act, 2023."
 group: "Legal and trust"
 reviewer: ""

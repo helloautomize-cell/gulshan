@@ -22,7 +22,8 @@ for (const f of files.sort()) {
   const text = m[0].replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
   const words = text.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
   const hits = BANNED.filter((r) => r.test(text)).map((r) => r.source);
-  const min = LEGAL.has(f.split("/").pop()) ? 200 : MIN;
+  const base = f.split("/").pop().split(String.fromCharCode(92)).pop();
+  const min = LEGAL.has(base) ? 200 : MIN;
   const ok = words >= min && hits.length === 0;
   if (!ok) fail++;
   console.log(`${ok ? "ok  " : "FAIL"} ${String(words).padStart(5)} words  ${f.replace(ROOT, "") || "/"}${hits.length ? "  banned: " + hits.join(", ") : ""}`);

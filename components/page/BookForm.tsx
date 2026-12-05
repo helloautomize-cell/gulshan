@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TREATMENTS } from "@/lib/treatments";
 import { site, wa } from "@/lib/site-config";
@@ -41,7 +42,7 @@ export default function BookForm() {
           <div className="times">{TIMES.map(([t, s]) => <button type="button" key={t} aria-pressed={f.time === t} className={f.time === t ? "on" : ""} onClick={() => set("time", f.time === t ? "" : t)}><b>{t}</b><small>{s}</small></button>)}</div>
           <p className="sm" style={{ margin: 0 }}>Sundays are by appointment only. The clinic confirms the exact time.</p>
         </fieldset>
-        <label className="bk-ok"><input type="checkbox" checked={f.ok} onChange={(e) => set("ok", e.target.checked)} /><span>I understand this opens WhatsApp with my message, and that the clinic will reply to confirm. See the <a href="/privacy/">privacy policy</a>.</span></label>
+        <label className="bk-ok"><input type="checkbox" checked={f.ok} onChange={(e) => set("ok", e.target.checked)} /><span>I understand this opens WhatsApp with my message, and that the clinic will reply to confirm. See the <Link href="/privacy/">privacy policy</Link>.</span></label>
         <button className="btn wa bk-go" disabled={!ready}><svg className="i"><use href="#i-wa" /></svg>Open WhatsApp to send</button>
         {!ready && <p className="sm bk-hint">Add your name, a reason and tick the box to continue.</p>}
       </form>

@@ -1,0 +1,15 @@
+export const TREATMENT_CONTENT_FILES: Record<string, string> = {
+  "root-canal-treatment-pitampura": "content/treatments/root-canal.ts",
+  "dental-crowns-pitampura": "content/treatments/dental-crowns.ts",
+  "general-dentistry-pitampura": "content/treatments/general-dentistry.ts",
+  "teeth-cleaning-pitampura": "content/treatments/teeth-cleaning.ts",
+  "gum-disease-treatment-pitampura": "content/treatments/gum-disease.ts",
+  "dental-implants-pitampura": "content/treatments/dental-implants.ts",
+  "oral-surgery-pitampura": "content/treatments/oral-surgery.ts",
+  "braces-pitampura": "content/treatments/braces.ts",
+  "kids-dentistry-pitampura": "content/treatments/kids-dentistry.ts",
+  "teeth-whitening-pitampura": "content/treatments/teeth-whitening.ts",
+  "cosmetic-dentistry-pitampura": "content/treatments/cosmetic-dentistry.ts",
+  "smile-makeover-pitampura": "content/treatments/smile-makeover.ts",
+  "full-mouth-rehabilitation-pitampura": "content/treatments/full-mouth-rehabilitation.ts",
+};

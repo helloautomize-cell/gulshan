@@ -5,13 +5,17 @@ import PageFx from "@/components/PageFx";
 import Tour from "@/components/page/Tour";
 import Visit from "@/components/home/Visit";
 import { Rooms, Aftercare } from "@/components/treatment/Interactive";
-import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, Tick, ld } from "@/components/page/Kit";
+import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, Tick } from "@/components/page/Kit";
+import JsonLd from "@/components/JsonLd";
+import { IDS, breadcrumbNode, faqNode, graph, ref, webpageNode } from "@/lib/seo/schema";
+import { abs } from "@/lib/seo/url";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Plan Your Visit: Directions, Metro and Hours",
   description: "How to reach Ritual Dentistry in Pitampura, Delhi: nearest metro stations, landmarks, parking, opening hours, what to bring and what happens at your first visit.",
-  alternates: { canonical: "/plan-your-visit/" },
-};
+  path: "/plan-your-visit/",
+});
 
 const BOOK = "Hello Ritual Dentistry, I would like to book my first visit.";
 const Line = () => <svg className="rl-line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 40 C60 10 120 56 180 30 S270 20 320 34" /></svg>;
@@ -19,7 +23,17 @@ const Line = () => <svg className="rl-line" viewBox="0 0 300 60" preserveAspectR
 export default function Page() {
   return (
     <main id="top">
-      {ld({ "@type": "WebPage", name: "Plan your visit to Ritual Dentistry", url: `${site.url}/plan-your-visit/`, about: { "@id": site.url + "/#clinic" } })}
+      <JsonLd graph={graph(
+        webpageNode({ url: abs("/plan-your-visit/"), name: "Plan your visit to Ritual Dentistry", description: "Directions, metro routes, opening hours and first-visit guidance for Ritual Dentistry in Pitampura.", extra: { mainEntity: ref(IDS.clinic) } }),
+        faqNode(abs("/plan-your-visit/"), [
+          { q: "Which metro station is closest?", a: `${site.metro[0].name} on the ${site.metro[0].line}, ${site.metro[0].km} away. ${site.metro[1].name} on the ${site.metro[1].line} is ${site.metro[1].km} away.` },
+          { q: "Is the clinic wheelchair accessible?", a: "The clinic is on the 2nd floor. Please call before your visit so the team can explain access and help plan your arrival." },
+          { q: "How long is the first visit?", a: "Usually 30 to 45 minutes, including the conversation, examination and any X-rays." },
+          { q: "Can someone come in with me?", a: "Yes. A family member or friend is welcome, and a parent always stays with children." },
+          { q: "Do I need to fast before my visit?", a: "No. Eat normally and brush your teeth before you come. You will be told in advance if a particular treatment needs any preparation." },
+        ]),
+        breadcrumbNode(abs("/plan-your-visit/"), [{ name: "Home", url: abs("/") }, { name: "Plan your visit" }]),
+      )} />
       <Crumbs items={[["Plan your visit"]]} />
       <PHero lab="Your visit · Pitampura, Delhi" h1={["Getting here, and feeling at ", "home", " when you arrive."]} lead={`Ritual Dentistry is on the 2nd floor of A-11, Maharana Pratap Enclave in Pitampura, near Ram Mandir. It is about a kilometre from ${site.metro[0].name} Metro on the ${site.metro[0].line}. This page covers directions, parking, hours and exactly what happens at your first visit.`} img="/img/exterior.webp" alt="The building entrance at Ritual Dentistry, Pitampura" icon="s-chair" book={BOOK}
         facts={[{ dt: "Floor", dd: "2nd floor, A-11" }, { dt: "Nearest metro", dd: `${site.metro[0].name}, ${site.metro[0].km}` }, { dt: "Hours", dd: "Mon to Sat, 10 to 8" }, { dt: "Sunday", dd: "By appointment" }]} />

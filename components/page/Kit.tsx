@@ -4,7 +4,6 @@ import { ss, HERO_SIZES, GAL_SIZES } from "@/lib/img";
 import type { ReactNode } from "react";
 import type { Block, H3 } from "@/content/types";
 import { site, wa } from "@/lib/site-config";
-import Cf from "@/components/Cf";
 import OpenStatus from "@/components/OpenStatus";
 import { GuideToc } from "@/components/treatment/Interactive";
 
