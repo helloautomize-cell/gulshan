@@ -32,10 +32,10 @@ export default function Page() {
         <div className="w">
           <Head lab="How every treatment works here" h={["The same four ", "promises", ", every time."]} />
           <div className="nstrip">
-            <div className="rv"><b>01</b><p><strong>You talk first.</strong> The first part of every visit is yours, to explain what you feel and what you would like.</p></div>
-            <div className="rv"><b>02</b><p><strong>We show you.</strong> Photos and X-rays of your own teeth, explained on screen, so you see what we see.</p></div>
-            <div className="rv"><b>03</b><p><strong>Options in writing.</strong> Each option with its visits, likely outcome and cost, before you agree to anything.</p></div>
-            <div className="rv"><b>04</b><p><strong>Your pace.</strong> Nothing starts until you are ready, and staged plans are always possible.</p></div>
+            <div className="rv"><b data-count="1" data-pad="2">01</b><p><strong>You talk first.</strong> The first part of every visit is yours, to explain what you feel and what you would like.</p></div>
+            <div className="rv"><b data-count="2" data-pad="2">02</b><p><strong>We show you.</strong> Photos and X-rays of your own teeth, explained on screen, so you see what we see.</p></div>
+            <div className="rv"><b data-count="3" data-pad="2">03</b><p><strong>Options in writing.</strong> Each option with its visits, likely outcome and cost, before you agree to anything.</p></div>
+            <div className="rv"><b data-count="4" data-pad="2">04</b><p><strong>Your pace.</strong> Nothing starts until you are ready, and staged plans are always possible.</p></div>
           </div>
         </div>
       </section>

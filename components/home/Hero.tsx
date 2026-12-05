@@ -27,9 +27,9 @@ export default function Hero() {
 </div>
 <div className="facts">
 <div><span className="lab">Inside</span><b>13 treatments</b><p>From first check-ups to full mouth care</p></div>
-<div><span className="lab">Your dentist</span><b>Dr. Smita Saraf</b><p><Cf>CONFIRM BDS / MDS</Cf></p></div>
+<div><span className="lab">Your dentist</span><b>Dr. Smita Saraf</b><p>BDS · Reg. No. A-14783</p></div>
 <div><span className="lab">The promise</span><b>A written plan first</b><p>Options and cost, before you begin</p></div>
-<div><span className="lab">Experience</span><b>15+ years</b><p><Cf>CONFIRM</Cf></p></div>
+<div><span className="lab">Experience</span><b>15 years</b><p>In practice since 2011</p></div>
 </div>
 </div>
 </section>

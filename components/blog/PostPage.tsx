@@ -30,7 +30,7 @@ export default function PostPage({ p }: { p: Post }) {
           <p className="lead">{p.hero.dek}</p>
           <div className="bl-meta">
             <img src="/img/dr-smita.webp" alt="" width="48" height="48" />
-            <div><b>Written and reviewed by <Link href={site.doctor.slug}>{site.doctor.name}</Link></b><span>{fmt(p.published)}{p.updated && <> · Reviewed {fmt(p.updated)}</>} · {Math.max(3, Math.round(words(p) / 220))} min read · <Cf>CONFIRM reg. no.</Cf></span></div>
+            <div><b>Written and reviewed by <Link href={site.doctor.slug}>{site.doctor.name}</Link></b><span>{fmt(p.published)}{p.updated && <> · Reviewed {fmt(p.updated)}</>} · {Math.max(3, Math.round(words(p) / 220))} min read · {site.doctor.degrees}, Reg. No. {site.doctor.reg}</span></div>
           </div>
         </div>
         {p.hero.img && <div className="w"><div className="bl-img"><img src={p.hero.img} alt={p.hero.alt ?? ""} width="1600" height="900" fetchPriority="high" /></div></div>}

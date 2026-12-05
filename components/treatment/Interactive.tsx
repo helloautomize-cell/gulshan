@@ -38,6 +38,7 @@ export function Signs({ data }: { data: Treatment["signs"] }) {
 const ROOM: Record<RoomKey, [string, string]> = {
   reception: ["/img/reception.webp", "Reception at Ritual Dentistry"],
   consult: ["/img/consult.webp", "Consultation room with desk and X-ray screen"],
+  treating: ["/img/treating.webp", "Dr. Smita Saraf examining a patient"],
   xray: ["/img/xray.webp", "Digital X-ray machine"],
   operatory: ["/img/operatory.webp", "Treatment room with dental chair"],
   lounge: ["/img/lounge.webp", "Patient lounge with teal sofa"],

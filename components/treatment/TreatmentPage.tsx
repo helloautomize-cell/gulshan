@@ -4,6 +4,7 @@ import type { Block, H3, Treatment } from "@/content/types";
 import { site, wa } from "@/lib/site-config";
 import { bySlug, href } from "@/lib/treatments";
 import Cf from "@/components/Cf";
+import { Gallery } from "@/components/page/Kit";
 import OpenStatus from "@/components/OpenStatus";
 import PageFx from "@/components/PageFx";
 import { SceneArt } from "./SceneArt";
@@ -50,7 +51,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
           </div>
           <figure className="rc-hr">
             <div className="rc-photo"><img src={t.hero.img} alt={t.hero.alt} width="1200" height="896" fetchPriority="high" /></div>
-            <div className="rc-disc" aria-hidden="true">
+            <div className="rc-disc" aria-hidden="true"><span className="rc-orb"><i /><i /></span>
               {frames.map((f, k) => <div key={k} className={`df hp p${k + 1}`}><SceneArt show={f.show} base={t.hero.disc.base} viewBox={t.hero.disc.viewBox} /></div>)}
             </div>
             <figcaption className="legend">{frames.map((f, k) => <span key={k} className={`l${k + 1}`} style={{ "--c": f.color }}>{f.label}</span>)}</figcaption>
@@ -92,14 +93,22 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         </div>
       </section>
 
-      <section className="band alt g" id="compare">
+      <Gallery alt lab="Inside the clinic" h={["Where your ", "care", " happens."]} lead={`Real photos of Ritual Dentistry. Slots marked "photo to come" will show ${item.name.toLowerCase()} at the clinic soon.`} items={[
+        { img: "/img/treating.webp", alt: "Dr. Smita Saraf examining a patient with her assistant", cap: "Dr. Smita at the chair" },
+        { img: "/img/cabin.webp", alt: "Dr. Smita's consultation cabin with a desk and screen", cap: "Where plans are explained" },
+        { ph: `${item.name} at Ritual Dentistry`, cap: "Coming soon" },
+        { img: "/img/operatory.webp", alt: "Treatment chair with an X-ray screen overhead", cap: "Treatment room" },
+        { img: "/img/xray.webp", alt: "Digital panoramic X-ray machine", cap: "Digital X-ray" },
+      ]} />
+
+      <section className="band g" id="compare">
         <div className="w">
           <div className="sec-head rv"><div><span className="lab">{t.compare.lab}</span><h2><T h={t.compare.h} /></h2></div><p className="lead">{t.compare.lead}</p></div>
           <Balance data={t.compare} />
         </div>
       </section>
 
-      <section className="band g" id="after">
+      <section className="band alt g" id="after">
         <div className="w">
           <div className="sec-head rv"><div><span className="lab">Aftercare</span><h2><T h={t.after.h} /></h2></div><p className="lead">{t.after.lead}</p></div>
           <div className="ac rv">
@@ -114,7 +123,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         </div>
       </section>
 
-      <section className="band alt g" id="guide">
+      <section className="band g" id="guide">
         <div className="w">
           <div className="sec-head rv"><div><span className="lab">Read before you decide</span><h2><T h={t.guide.h} /></h2></div><p className="lead">Written for patients by {site.doctor.name}. About {Math.max(3, Math.round(t.guide.sections.reduce((n, s) => n + s.body.map((b) => (typeof b === "string" ? b : "ul" in b ? b.ul.join(" ") : "note" in b ? b.note : b.h)).join(" ").split(/\s+/).length, 0) / 220))} minutes to read.</p></div>
           <div className="guide">
@@ -133,10 +142,10 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         </div>
       </section>
 
-      <section className="band g" id="faq">
+      <section className="band alt g" id="faq">
         <div className="w faq">
           <aside className="nap rv rev-box">
-            <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Medically reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.council} <Cf>CONFIRM reg. no.</Cf></span></div></div>
+            <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Medically reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
             <p className="sm" style={{ margin: 0 }}>Last reviewed <Cf>CONFIRM date</Cf>. This page explains {item.name.toLowerCase()} in general and does not replace an examination.</p>
             <a className="btn wa" href={wa(`Hello Ritual Dentistry, I have a question about ${item.name.toLowerCase()}.`)} target="_blank" rel="noopener"><svg className="i"><use href="#i-wa" /></svg>Ask a question</a>
           </aside>
@@ -147,7 +156,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         </div>
       </section>
 
-      <section className="band alt g" id="related">
+      <section className="band g" id="related">
         <RelatedTrack>
           {t.related.map((r, k) => { const x = bySlug(r.slug)!; const [bg, fg] = RL_COLORS[k % RL_COLORS.length]; return (
             <Link key={r.slug} className="rl" href={href(r.slug)} style={{ "--bg": bg, "--fg": fg }}><svg viewBox="0 0 48 48" aria-hidden="true"><use href={"#" + x.icon} /></svg><span className="lab">{x.group}</span><b>{x.name}</b><span>{r.why}</span></Link>
@@ -155,7 +164,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         </RelatedTrack>
       </section>
 
-      <section className="band g">
+      <section className="band alt g">
         <div className="w cta">
           <div className="rv"><span className="lab">{t.cta.lab}</span><h2 style={{ marginTop: 16 }}><T h={t.cta.h} /></h2><p className="lead">{t.cta.p}</p>
             <div className="btns"><a className="btn p" href={wa(t.hero.book)} target="_blank" rel="noopener">Book on WhatsApp<Arr /></a><a className="btn s" href={site.phone.tel}><svg className="i"><use href="#i-ph" /></svg>Call the clinic</a></div></div>

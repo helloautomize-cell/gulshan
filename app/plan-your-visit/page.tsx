@@ -4,7 +4,7 @@ import Cf from "@/components/Cf";
 import PageFx from "@/components/PageFx";
 import Visit from "@/components/home/Visit";
 import { Rooms, Aftercare } from "@/components/treatment/Interactive";
-import { Crumbs, Head, PHero, Guide, Faq, Cta, Tick, ld } from "@/components/page/Kit";
+import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, Tick, ld } from "@/components/page/Kit";
 
 export const metadata: Metadata = {
   title: "Plan Your Visit: Directions, Metro and Hours",
@@ -49,7 +49,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="band alt g" id="day">
+      <Gallery alt lab="More of the space" h={["Calm rooms, ", "real", " photos."]} lead="Every photo here was taken at the clinic." items={[
+        { img: "/img/reception-lounge.webp", alt: "Reception desk and blue sofas in the lounge", cap: "Reception and lounge" },
+        { img: "/img/corridor.webp", alt: "Corridor with frosted glass treatment rooms", cap: "Corridor to the treatment rooms" },
+        { img: "/img/waiting.webp", alt: "Waiting area with teal sofas and wall lettering", cap: "Waiting area" },
+        { img: "/img/cabin.webp", alt: "Consultation cabin with desk and screen", cap: "Consultation cabin" },
+        { ph: "The building entrance and staircase from the street", cap: "Coming soon" },
+      ]} />
+
+      <section className="band g" id="day">
         <div className="w">
           <Head lab="Your first visit" h={["What happens, ", "minute", " by minute."]} lead="Slide along to see a typical first visit for a new adult patient." />
           <div className="ac rv">
@@ -69,7 +77,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Guide alt={false} lab="Practical details" h={["Your visit, ", "answered", " in full."]} lead="Everything people usually ask before their first appointment."
+      <Guide lab="Practical details" h={["Your visit, ", "answered", " in full."]} lead="Everything people usually ask before their first appointment."
         intro="A first dental visit is easier when the practical details are sorted in advance. This guide covers how to find the clinic, when to come, what the visit involves, how children and anxious patients are looked after, and what to expect after you leave."
         sections={[
           { id: "find", h: "Finding the clinic", body: [
@@ -114,7 +122,7 @@ export default function Page() {
           ] },
         ]} />
 
-      <Faq alt h={["Visit ", "questions", "."]} ask={BOOK} items={[
+      <Faq h={["Visit ", "questions", "."]} ask={BOOK} items={[
         { q: "Which metro station is closest?", a: `${site.metro[0].name} on the ${site.metro[0].line}, ${site.metro[0].km} away. ${site.metro[1].name} on the ${site.metro[1].line} is ${site.metro[1].km} away.` },
         { q: "Is there parking?", a: <>Street parking is usually available nearby. <Cf>CONFIRM parking details</Cf></> },
         { q: "Is the clinic wheelchair accessible?", a: "The clinic is on the 2nd floor. Please call before your visit so the team can explain access and help plan your arrival." },
@@ -123,7 +131,7 @@ export default function Page() {
         { q: "Do I need to fast before my visit?", a: "No. Eat normally and brush your teeth before you come. You will be told in advance if a particular treatment needs any preparation." },
       ]} />
 
-      <Cta lab="Ready when you are" h={["Book your ", "first", " visit."]} p="Message us with what you need and a time that suits you. The clinic will confirm your appointment and send the details." book={BOOK} />
+      <Cta alt lab="Ready when you are" h={["Book your ", "first", " visit."]} p="Message us with what you need and a time that suits you. The clinic will confirm your appointment and send the details." book={BOOK} />
       <PageFx />
     </main>
   );

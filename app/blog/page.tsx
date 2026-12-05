@@ -32,10 +32,10 @@ export default function Page() {
         <div className="w">
           <Head lab="How every guide is made" h={["Four rules we ", "write", " by."]} />
           <div className="nstrip">
-            <div className="rv"><b>01</b><p><strong>Start with your question.</strong> Topics come from what patients actually ask in the chair and on WhatsApp.</p></div>
-            <div className="rv"><b>02</b><p><strong>Check the evidence.</strong> Facts are checked against national health services, dental bodies and research reviews.</p></div>
-            <div className="rv"><b>03</b><p><strong>Say it plainly.</strong> Short sentences, everyday words, and every dental term explained the first time.</p></div>
-            <div className="rv"><b>04</b><p><strong>Review it.</strong> Dr. Smita reviews each guide before it goes live and again when guidance changes.</p></div>
+            <div className="rv"><b data-count="1" data-pad="2">01</b><p><strong>Start with your question.</strong> Topics come from what patients actually ask in the chair and on WhatsApp.</p></div>
+            <div className="rv"><b data-count="2" data-pad="2">02</b><p><strong>Check the evidence.</strong> Facts are checked against national health services, dental bodies and research reviews.</p></div>
+            <div className="rv"><b data-count="3" data-pad="2">03</b><p><strong>Say it plainly.</strong> Short sentences, everyday words, and every dental term explained the first time.</p></div>
+            <div className="rv"><b data-count="4" data-pad="2">04</b><p><strong>Review it.</strong> Dr. Smita reviews each guide before it goes live and again when guidance changes.</p></div>
           </div>
         </div>
       </section>

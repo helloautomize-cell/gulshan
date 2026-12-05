@@ -12,7 +12,7 @@ export default function Clinic() {
 <figure className="g3 rv"><div className="ph"><img src="/img/lounge.webp" alt="Patient lounge with teal sofa and coral wall lettering" loading="lazy"/></div><figcaption>The lounge</figcaption></figure>
 <figure className="g4 rv"><div className="ph"><img src="/img/xray.webp" alt="Digital panoramic X-ray machine in a white room" loading="lazy"/></div><figcaption>X-ray room</figcaption></figure>
 <figure className="g5 rv"><div className="ph"><img src="/img/operatory.webp" alt="Treatment room with a dental chair behind glass partitions" loading="lazy"/></div><figcaption>Treatment room</figcaption></figure>
-<figure className="g6 rv"><div className="ph"><div className="ph-img"><div><svg className="i"><use href="#i-cam"/></svg>Photo needed: Dr. Smita with a patient in the chair, face turned away. New shoot or AI with her approval.</div></div></div><figcaption>At work</figcaption></figure>
+<figure className="g6 rv"><div className="ph"><img src="/img/treating.webp" alt="Dr. Smita Saraf examining a patient with her assistant" loading="lazy"/></div><figcaption>Dr. Smita at work</figcaption></figure>
 </div>
 <p className="realnote"><svg className="i" style={{color:'var(--accent)'}}><use href="#i-cam"/></svg>Every photo on this page was taken at the clinic. <Cf>CONFIRM photos are unedited or note AI enhancement</Cf></p>
 </div>

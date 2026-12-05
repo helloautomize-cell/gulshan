@@ -6,7 +6,7 @@ import Cf from "@/components/Cf";
 import PageFx from "@/components/PageFx";
 import Doctor from "@/components/home/Doctor";
 import { Rooms, RelatedTrack } from "@/components/treatment/Interactive";
-import { Crumbs, Head, PHero, Guide, Faq, Cta, ld } from "@/components/page/Kit";
+import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, ld } from "@/components/page/Kit";
 
 export const metadata: Metadata = {
   title: "Dr. Smita Saraf, Dentist in Pitampura",
@@ -30,7 +30,7 @@ export default function Page() {
       {ld({ "@type": "Person", name: site.doctor.name, jobTitle: "Dentist", worksFor: { "@id": site.url + "/#clinic" }, url: site.url + site.doctor.slug, image: site.url + "/img/dr-smita.webp", knowsAbout: ["Full mouth rehabilitation", "Dental implants", "Smile design", "Root canal treatment"] })}
       <Crumbs items={[["Dr. Smita Saraf"]]} />
       <PHero lab="Meet your dentist" h1={["Dr. Smita Saraf, and why the first ten minutes are ", "yours", "."]} lead="Dr. Smita founded Ritual Dentistry so that families in Pitampura could have their teeth looked after without being hurried. She listens before deciding, explains with photos of your own teeth, and puts every plan in writing. Her special focus is full mouth rehabilitation, rebuilding worn, broken or missing teeth as one planned sequence." img="/img/dr-smita.webp" alt="Dr. Smita Saraf, founder of Ritual Dentistry" icon="t-smile" book={BOOK}
-        facts={[{ dt: "Role", dd: "Founder, dentist" }, { dt: "Focus", dd: "Full mouth care" }, { dt: "Council", dd: <>Delhi State Dental Council <Cf>CONFIRM reg. no.</Cf></> }, { dt: "Languages", dd: <>Hindi, English <Cf>CONFIRM</Cf></> }]} />
+        facts={[{ dt: "Focus", dd: "Full mouth care" }, { dt: "Qualification", dd: "BDS, 2011" }, { dt: "Registration", dd: "DSDC A-14783" }, { dt: "Languages", dd: <>Hindi, English <Cf>CONFIRM</Cf></> }]} />
 
       <Doctor />
 
@@ -48,7 +48,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="band g" id="rooms">
+      <Gallery lab="At the clinic" h={["Dr. Smita, ", "at work", "."]} items={[
+        { img: "/img/treating.webp", alt: "Dr. Smita Saraf examining a patient with her assistant", cap: "Every examination, unhurried" },
+        { img: "/img/cabin.webp", alt: "Dr. Smita's consultation cabin", cap: "Her consultation cabin" },
+        { ph: "Portrait of Dr. Smita with the clinic team", cap: "Coming soon" },
+        { img: "/img/lounge-certs.webp", alt: "Lounge with framed certificates on the wall", cap: "Certificates in the lounge" },
+        { ph: "Dr. Smita explaining an X-ray on screen", cap: "Coming soon" },
+      ]} />
+
+      <section className="band alt g" id="rooms">
         <div className="w">
           <Head lab="A first consultation" h={["Forty minutes with Dr. Smita, ", "room", " by room."]} lead="An example of a first visit for a new adult patient. Timings vary; nothing is rushed." />
           <Rooms items={[
@@ -61,7 +69,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Guide lab="In more detail" h={["Dr. Smita's ", "approach", " to dental care."]} lead="How she thinks about planning, explaining and treating, for patients who like to know who they are trusting."
+      <Guide alt={false} lab="In more detail" h={["Dr. Smita's ", "approach", " to dental care."]} lead="How she thinks about planning, explaining and treating, for patients who like to know who they are trusting."
         intro="Choosing a dentist is a decision about trust. You are letting someone work in a sensitive part of your body, often for treatment you cannot see. These notes explain how Dr. Smita Saraf approaches care at Ritual Dentistry, so you know what to expect before you walk in."
         sections={[
           { id: "why", h: "Why Ritual Dentistry began", body: [
@@ -71,7 +79,7 @@ export default function Page() {
           { id: "focus", h: "A special focus on full mouth rehabilitation", body: [
             "Full mouth rehabilitation means restoring many teeth and the bite together, as one planned sequence. It is used when teeth are worn by grinding or acid, when old fillings and crowns keep failing, or when several teeth are missing. It needs careful planning of how the jaws meet, how the teeth look, and the order of treatment.",
             "Dr. Smita has a special interest in this kind of planned, comprehensive work. The same thinking shapes smaller treatments too: before repairing one tooth, she considers how it fits with the rest of the mouth, so that a repair today does not lead to a new problem next year.",
-            { note: "Qualifications, registration number, years in practice and any additional training are listed above once confirmed by the clinic. You are always welcome to ask about them at your visit." },
+            { note: "Dr. Smita holds a BDS degree, qualified in 2011, and is registered with the Delhi State Dental Council (Reg. No. A-14783). You are always welcome to ask about her training at your visit." },
           ] },
           { id: "explain", h: "Explaining before treating", body: [
             "Every examination ends with a conversation, not a sales pitch. Dr. Smita shows you photos and X-rays of your own teeth, points out what she sees, and explains what could happen if nothing is done. When there is more than one reasonable option, you see each one with its pros, cons, visits and cost.",
@@ -94,7 +102,7 @@ export default function Page() {
           ] },
         ]} />
 
-      <section className="band alt g" id="related">
+      <section className="band g" id="related">
         <RelatedTrack>
           {FOCUS.map(([slug, why], k) => { const x = bySlug(slug)!; const [bg, fg] = RL[k]; return (
             <Link key={slug} className="rl" href={href(slug)} style={{ "--bg": bg, "--fg": fg }}><svg viewBox="0 0 48 48" aria-hidden="true"><use href={"#" + x.icon} /></svg><span className="lab">{x.group}</span><b>{x.name}</b><span>{why}</span></Link>
@@ -102,7 +110,7 @@ export default function Page() {
         </RelatedTrack>
       </section>
 
-      <Faq h={["About ", "Dr. Smita", "."]} ask={BOOK} items={[
+      <Faq alt h={["About ", "Dr. Smita", "."]} ask={BOOK} items={[
         { q: "Will I see Dr. Smita herself?", a: "Consultations and treatment plans are led by Dr. Smita. If a visiting specialist is involved in your care, you will be told in advance." },
         { q: "What is Dr. Smita's special focus?", a: "Full mouth rehabilitation, along with implants and smile design. She also provides everyday care for families." },
         { q: "Which languages does she speak?", a: "Hindi and English. Explanations are given in whichever you are more comfortable with." },
@@ -111,7 +119,7 @@ export default function Page() {
         { q: "Can I get a second opinion on a plan from another clinic?", a: "Yes. Bring your X-rays and the plan you were given. Dr. Smita will examine you and explain her view honestly." },
       ]} />
 
-      <Cta alt lab="Ready to meet her?" h={["Book a ", "consultation", " with Dr. Smita."]} p="Message us with a line about what you need. The clinic will confirm a time for your first visit." book={BOOK} />
+      <Cta lab="Ready to meet her?" h={["Book a ", "consultation", " with Dr. Smita."]} p="Message us with a line about what you need. The clinic will confirm a time for your first visit." book={BOOK} />
       <PageFx />
     </main>
   );

@@ -75,7 +75,7 @@ export function Faq({ h, items, ask, alt }: { h: H3; items: { q: string; a: Reac
     <section className={`band g${alt ? " alt" : ""}`} id="faq">
       <div className="w faq">
         <aside className="nap rv rev-box">
-          <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.council} <Cf>CONFIRM reg. no.</Cf></span></div></div>
+          <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
           <p className="sm" style={{ margin: 0 }}>Still unsure? The clinic answers WhatsApp messages during opening hours.</p>
           <a className="btn wa" href={wa(ask)} target="_blank" rel="noopener"><svg className="i"><use href="#i-wa" /></svg>Ask a question</a>
         </aside>
@@ -103,3 +103,43 @@ export function Cta({ lab, h, p, book, alt }: { lab: string; h: H3; p: string; b
 }
 
 export const ld = (o: object) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...o }) }} />;
+
+export type GItem = { img?: string; alt?: string; ph?: string; cap: string };
+/** Photo bento. Items without img render a striped placeholder that names the photo still to come. */
+export function Gallery({ lab, h, lead, items, alt }: { lab: string; h: H3; lead?: string; items: GItem[]; alt?: boolean }) {
+  return (
+    <section className={`band g${alt ? " alt" : ""}`} id="gallery">
+      <div className="w">
+        <Head lab={lab} h={h} lead={lead} />
+        <div className={`pgal n${items.length}`}>
+          {items.map((x, k) => (
+            <figure key={k} className={`rv${x.img ? "" : " ph-slot"}`} style={{ "--k": k }}>
+              {x.img ? <div className="pg-i"><img src={x.img} alt={x.alt ?? ""} loading="lazy" data-par="" /></div> : <div className="pg-i ph-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h8l3-4h10l3 4h8v24H8z" /><circle cx="24" cy="26" r="7" /></svg><span>Photo to come</span><b>{x.ph}</b></div>}
+              <figcaption>{x.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Count-up numbers with animated rings. Only real, confirmed figures go here. */
+export function Numbers({ lab, h, items, alt }: { lab: string; h: H3; items: { n: number; suf?: string; k: string; p: string; ring?: number }[]; alt?: boolean }) {
+  return (
+    <section className={`band g${alt ? " alt" : ""}`} id="numbers">
+      <div className="w">
+        <Head lab={lab} h={h} />
+        <div className="nums">
+          {items.map((x, i) => (
+            <div key={x.k} className="num rv" style={{ "--k": i, "--p": x.ring ?? 1 }}>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" className="tr" /><circle cx="60" cy="60" r="52" className="fl" /></svg>
+              <b><span data-count={x.n}>{x.n}</span>{x.suf && <em>{x.suf}</em>}</b>
+              <span className="lab">{x.k}</span><p>{x.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

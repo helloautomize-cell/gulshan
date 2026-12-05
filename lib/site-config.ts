@@ -2,7 +2,7 @@
 export const site = {
   name: "Ritual Dentistry",
   url: "https://ritualdentistry.com",
-  doctor: { name: "Dr. Smita Saraf", short: "Dr. Smita", slug: "/dr-smita-saraf/", council: "Delhi State Dental Council", reg: "", degrees: "" },
+  doctor: { name: "Dr. Smita Saraf", short: "Dr. Smita", slug: "/dr-smita-saraf/", council: "Delhi State Dental Council", reg: "A-14783", degrees: "BDS", since: 2011, years: "15" },
   phone: { display: "+91 11 4709 5030", tel: "tel:+911147095030" },
   whatsapp: { number: "918989505030", display: "+91 89895 05030" },
   email: "care@ritualdentistry.com",

@@ -1,7 +1,7 @@
 /** Content model for a treatment page. Every string is patient-facing copy and must follow the compliance rules in scripts/check-content.ts. */
 export type H3 = [string, string, string]; // plain, italic accent, plain
 export type Block = string | { ul: string[] } | { note: string } | { h: string };
-export type RoomKey = "reception" | "consult" | "xray" | "operatory" | "lounge" | "waiting" | "corridor" | "exterior";
+export type RoomKey = "reception" | "consult" | "xray" | "operatory" | "lounge" | "waiting" | "corridor" | "exterior" | "treating";
 
 export type Treatment = {
   slug: string;

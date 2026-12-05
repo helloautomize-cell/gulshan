@@ -9,16 +9,16 @@ export default function Doctor() {
 <div className="doc-p rv">
 <div className="arch"><img src="/img/dr-desk.webp" alt="Dr. Smita Saraf at her consultation desk" loading="lazy" style={{objectPosition:'50% 50%'}}/></div>
 <div className="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><g className="rot"><path id="bp" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none"/><text><textPath href="#bp">DR. SMITA SARAF · RITUAL DENTISTRY ·</textPath></text></g><use href="#t-smile" x="32" y="32" width="36" height="36" fill="none" stroke="#2B211D" strokeWidth="2.2"/></svg></div>
-<p className="doc-cap"><b>Dr. Smita Saraf</b>Founder, Ritual Dentistry · <Cf>CONFIRM degrees</Cf></p>
+<p className="doc-cap"><b>Dr. Smita Saraf</b>Founder, Ritual Dentistry · BDS</p>
 </div>
 <div>
 <span className="lab">Meet your dentist</span>
 <h2>Dr. Smita <em>Saraf</em>.</h2>
 <p>Dr. Smita founded Ritual Dentistry so that people in Pitampura could have their teeth looked after without being hurried. Her focus is full mouth rehabilitation: rebuilding worn, broken or missing teeth as one planned sequence, alongside everyday care for families.</p>
 <div className="cred">
-<div><span className="lab">Qualifications</span><b><Cf>CONFIRM BDS, MDS, college, year</Cf></b></div>
-<div><span className="lab">Registration</span><b>Delhi State Dental Council <Cf>CONFIRM number</Cf></b></div>
-<div><span className="lab">Experience</span><b>More than 15 years <Cf>CONFIRM</Cf></b></div>
+<div><span className="lab">Qualifications</span><b>BDS, qualified in 2011</b></div>
+<div><span className="lab">Registration</span><b>Delhi State Dental Council, Reg. No. A-14783</b></div>
+<div><span className="lab">Experience</span><b>15 years in practice</b></div>
 <div><span className="lab">Languages</span><b>Hindi, English <Cf>CONFIRM</Cf></b></div>
 <div><span className="lab">Special focus</span><b>Full mouth rehabilitation, implants, smile design</b></div>
 <div><span className="lab">The team</span><b>Visiting specialists <Cf>CONFIRM names or remove</Cf></b></div>

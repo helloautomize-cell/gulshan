@@ -45,7 +45,6 @@ Ritual Dentistry follows the Charter of Patients' Rights published by the Minist
 
 ## 4. Laws we follow
 
-Sex determination and sex selection are not done at this centre. They are punishable under the PC&PNDT Act, 1994. \[CONFIRM: PC&PNDT registration number\]
 
 The clinic is registered as a clinical establishment.
 
