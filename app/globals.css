@@ -972,3 +972,16 @@ nav.main{align-items:center}
 @media(max-width:1080px){.burger{display:flex}header.top .w>.btn.p{margin-left:auto}header.top .w{gap:12px}}
 @media(max-width:600px){header.top .w>.btn.p{display:none}}
 @media(max-width:1180px) and (min-width:1081px){.mega-in{grid-template-columns:1fr}.mega-side{display:none}}
+/* front smile view: modifiers set on the svg */
+.scn .tt,.rc-disc .tt{transform-box:fill-box;transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.4,0,.2,1),filter 1s}
+.scn .row-lo .tt,.rc-disc .row-lo .tt{transform-origin:50% 100%}
+.crooked .u1{transform:rotate(12deg) translateY(6px)}.crooked .u2{transform:translateX(8px) rotate(-5deg)}.crooked .u4{transform:rotate(-10deg) translateY(4px)}.crooked .u5{transform:translateY(10px) rotate(8deg)}
+.crooked .l1{transform:rotate(-14deg)}.crooked .l2{transform:translateY(-8px) translateX(4px)}.crooked .l4{transform:rotate(12deg)}
+.scn .bk,.rc-disc .bk{opacity:0;transition:opacity .6s}
+.braces .bk{opacity:1}
+.yellow .tt path{filter:sepia(.55) saturate(1.6) brightness(.93)}
+.gappy .u2{transform:translateX(-6px)}.gappy .u3{transform:translateX(6px)}
+.worn .row-up .tt{transform:scaleY(.82)}.worn .row-lo .tt{transform:scaleY(.86)}
+.chipped .u3 path{clip-path:polygon(0 0,100% 0,100% 78%,70% 92%,55% 82%,0 100%)}
+.scn .lift{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.lifted .lift{transform:translate(30px,-150px) rotate(-14deg);opacity:.0;transition:transform 1.2s,opacity 1s .6s}

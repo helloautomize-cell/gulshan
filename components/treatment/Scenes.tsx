@@ -51,13 +51,13 @@ export default function Scenes({ data }: { data: Treatment["scenes"] }) {
                   <span className="num">{String(k + 1).padStart(2, "0")}</span>
                   <h3>{s.h[0]}<em>{s.h[1]}</em>{s.h[2] ?? "."}</h3>
                   <p>{s.p}</p>
-                  <MobileArt base={data.base} layers={layers} from={steps[Math.max(0, k - 1)].show} to={s.show} step={k + 1} />
+                  <MobileArt vb={data.viewBox} base={data.base} layers={layers} from={steps[Math.max(0, k - 1)].show} to={s.show} step={k + 1} />
                 </li>
               ))}
             </ol>
           </div>
           <div className="scn-r">
-            <div className="scn"><SceneArt show={steps[cur].show} layers={layers} step={cur + 1} base={data.base} /><p className="scn-cap">{data.cap}</p></div>
+            <div className="scn"><SceneArt show={steps[cur].show} layers={layers} step={cur + 1} base={data.base} viewBox={data.viewBox} /><p className="scn-cap">{data.cap}</p></div>
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function Scenes({ data }: { data: Treatment["scenes"] }) {
   );
 }
 
-function MobileArt({ base, layers, from, to, step }: { base?: string[]; layers: string[]; from: string[]; to: string[]; step: number }) {
+function MobileArt({ vb, base, layers, from, to, step }: { vb?: string; base?: string[]; layers: string[]; from: string[]; to: string[]; step: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(from);
   useEffect(() => {
@@ -73,5 +73,5 @@ function MobileArt({ base, layers, from, to, step }: { base?: string[]; layers: 
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { setShow(to); io.disconnect(); } }, { threshold: 0.4 });
     io.observe(el); return () => io.disconnect();
   }, [to]);
-  return <div className="scn scn-m" ref={ref}><SceneArt show={show} layers={layers} step={step} base={base} /></div>;
+  return <div className="scn scn-m" ref={ref}><SceneArt show={show} layers={layers} step={step} base={base} viewBox={vb} /></div>;
 }

@@ -19,7 +19,7 @@ export type Treatment = {
     res: { none: [string, string]; few: [string, string]; many: [string, string]; urgent: [string, string] };
     ask: string;
   };
-  scenes: { h: H3; cap: string; base?: string[]; steps: { h: [string, string, string?]; p: string; show: string[] }[] };
+  scenes: { h: H3; cap: string; base?: string[]; viewBox?: string; steps: { h: [string, string, string?]; p: string; show: string[] }[] };
   rooms: { h: H3; lead: string; items: { t: string; room: RoomKey; b: string; x: string }[] };
   myths: { h: H3; items: { q: string; a: string }[] };
   how: {

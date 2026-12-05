@@ -13,13 +13,37 @@ const BONE_LOW = "M14 316C70 306 108 310 128 326 L134 500 H14z M386 316C330 306 
 const BG = "#3A2A23";
 const tart = (x: number, flip = 1) => <g transform={`translate(${x} 0) scale(${flip} 1)`}><path d="M0 196c6-2 10 4 8 10 4 0 6 6 2 9 3 3 1 8-3 8-1 4-7 4-8 0z" fill="#D9C27A" stroke="#A88E45" strokeWidth="1.2" /><circle cx="3" cy="204" r="1.6" fill="#A88E45" /></g>;
 const drops = <g className="spray"><circle cx="150" cy="190" r="3" fill="#9ED8F0" /><circle cx="140" cy="182" r="2.2" fill="#9ED8F0" /><circle cx="158" cy="176" r="2" fill="#9ED8F0" /></g>;
+// Front view of the smile, used by braces and appearance pages.
+const UP = [[56, 44], [100, 44], [144, 56], [200, 56], [256, 44], [300, 44]]; // x, width
+const LOW = [[84, 38], [122, 38], [160, 40], [200, 40], [240, 38], [278, 38]];
+const upT = (x: number, w: number, i: number) => <g key={"u" + i} className={`tt u${i}`}><path d={`M${x + 3} 150h${w - 6}q3 0 3 6v${i === 2 || i === 3 ? 92 : 80}q0 14-${w / 2} 14t-${w / 2}-14v-${i === 2 || i === 3 ? 92 : 80}q0-6 3-6z`} fill="url(#xEn)" stroke="#2B211D" strokeWidth="2" /><rect className="bk" x={x + w / 2 - 8} y="202" width="16" height="14" rx="3" fill="#C9D1D8" stroke="#2B211D" strokeWidth="1.5" /></g>;
+const loT = (x: number, w: number, i: number) => <g key={"l" + i} className={`tt l${i}`}><path d={`M${x + 3} 340h${w - 6}q3 0 3-6v-58q0-12-${w / 2}-12t-${w / 2} 12v58q0 6 3 6z`} fill="url(#xEn)" stroke="#2B211D" strokeWidth="2" /><rect className="bk" x={x + w / 2 - 7} y="290" width="14" height="12" rx="3" fill="#C9D1D8" stroke="#2B211D" strokeWidth="1.5" /></g>;
 const rip = (d: string) => <circle className="rip" style={{ animationDelay: d }} cx="200" cy="330" r="40" fill="none" stroke="#7FD0F0" strokeWidth="3" />;
-const star = (x: number, y: number, s: number, d = "0s") => <path className="sp" style={{ animationDelay: d }} transform={`translate(${x} ${y}) scale(${s})`} d="M0-14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F2D06B" />;
+const star = (x: number, y: number, s: number, d = "0s") => <g transform={`translate(${x} ${y}) scale(${s})`}><path className="sp" style={{ animationDelay: d }} d="M0-14l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F2D06B" /></g>;
 
 /** Layers in paint order. Key: [behaviour class, drawing]. */
 const LAYERS: Record<string, [string, ReactNode]> = {
   bone: ["", <g key="b"><path d={BONE} fill="url(#xBoG)" /><path d={BONE} fill="url(#xTr)" opacity=".9" /></g>],
+  jaw: ["", <g key="jw"><path d="M14 252C140 240 260 240 386 252L386 500H14z" fill="url(#xBoG)" /><path d="M14 252C140 240 260 240 386 252L386 500H14z" fill="url(#xTr)" opacity=".9" /></g>],
+  nerve: ["", <g key="nv"><path d="M14 452C120 438 280 462 386 440" fill="none" stroke="#F2C14E" strokeWidth="5" strokeDasharray="10 8" strokeLinecap="round" /><path d="M250 236h-14v14M372 236h14v14M250 444h-14v-14M372 444h14v-14" fill="none" stroke="#7FD0F0" strokeWidth="3" /></g>],
   boneLow: ["", <g key="bl"><path d={BONE_LOW} fill="url(#xBoG)" /><path d={BONE_LOW} fill="url(#xTr)" opacity=".9" /></g>],
+  archGum: ["", <g key="ag"><path d="M20 110q180-40 360 0v62q-180-30-360 0z" fill="url(#xGu)" /><path d="M40 392q160 40 320 0v-62q-160 26-320 0z" fill="url(#xGu)" /></g>],
+  archTeeth: ["", <g key="at"><g className="row-up">{UP.map(([x, w], i) => upT(x, w, i))}</g><g className="row-lo">{LOW.map(([x, w], i) => loT(x, w, i))}</g></g>],
+  wire: ["", <g key="wi"><path d="M40 209q160 10 320 0" fill="none" stroke="#8C98A3" strokeWidth="3" /><path d="M70 296q130 8 260 0" fill="none" stroke="#8C98A3" strokeWidth="3" /></g>],
+  aligner: ["", <path key="al" d="M50 146h300v100q0 22-28 22H78q-28 0-28-22z" fill="rgba(200,230,245,.35)" stroke="#BFE3F2" strokeWidth="3" />],
+  retainer: ["", <path key="re" d="M84 318q116 10 232 0" fill="none" stroke="#C9D1D8" strokeWidth="3.5" strokeLinecap="round" />],
+  implant: ["grow", <g key="im"><path d="M180 240h40l-4 160c0 14-32 14-32 0z" fill="#AEB8C2" stroke="#2B211D" strokeWidth="2" /><path d="M178 262h44M179 286h42M180 310h40M182 334h36M183 358h34M184 380h32" stroke="#7C8792" strokeWidth="3" /></g>],
+  osseo: ["", <g key="os" className="inf">{[[168, 280], [232, 300], [170, 340], [230, 360], [175, 390], [226, 250]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="4" fill="#F2D06B" />)}</g>],
+  pilot: ["", <g key="pi" className="dig"><rect x="194" y="60" width="12" height="230" rx="4" fill="#C9D1D8" /><path d="M194 120l12 8M194 150l12 8M194 180l12 8M194 210l12 8" stroke="#8C98A3" strokeWidth="2" /><rect x="186" y="0" width="28" height="64" rx="8" fill="#E9EEF2" stroke="#2B211D" strokeWidth="2" /></g>],
+  plan: ["", <g key="pl" fill="none"><path d="M180 240h40l-4 160c0 14-32 14-32 0z" stroke="#7FD0F0" strokeWidth="3" strokeDasharray="8 6" /><path d="M14 452C120 438 280 462 386 440" stroke="#F2C14E" strokeWidth="5" strokeDasharray="10 8" strokeLinecap="round" /><path d="M150 420v24M250 420v24" stroke="#7FD0F0" strokeWidth="2" /><path d="M150 432h100" stroke="#7FD0F0" strokeWidth="2" strokeDasharray="4 4" /></g>],
+  gumClosed: ["", <path key="gc" d="M120 222c30-10 130-10 160 0l2 30H118z" fill="url(#xGu)" />],
+  abutment: ["", <path key="ab" d="M184 150h32l6 94h-44z" fill="#C9D1D8" stroke="#2B211D" strokeWidth="2" />],
+  neighbor: ["", <g key="nb" transform="translate(-40 46) scale(.8)"><use href="#rcToothBody" /><path d={PULP} fill="#E9A08F" opacity=".85" /></g>],
+  wisdom: ["", <g key="ws" className="lift"><g transform="translate(286 326) rotate(42) scale(.55) translate(-200 -260)"><use href="#rcToothBody" /></g></g>],
+  socket: ["", <ellipse key="so" cx="290" cy="320" rx="46" ry="56" fill="#2A1B16" opacity=".8" />],
+  stitch: ["", <g key="sti" stroke="#2B211D" strokeWidth="2.5" strokeLinecap="round"><path d="M270 214l20 18M290 214l-20 18M300 216l20 18M320 216l-20 18" /></g>],
+  bud: ["", <g key="bu" transform="translate(200 420) scale(.42) translate(-200 -150)"><path d={CROWN} fill="url(#xEn)" stroke="#2B211D" strokeWidth="4" /></g>],
+  stars: ["", <g key="sr">{star(80, 80, 1)}{star(330, 120, 0.8, ".4s")}{star(70, 200, 0.6, ".8s")}{star(340, 40, 0.6, "1.2s")}</g>],
   numb: ["", <g key="n">{rip("0s")}{rip(".8s")}{rip("1.6s")}</g>],
   body: ["", <use key="t" href="#rcToothBody" />],
   pulp: ["", <path key="pu" d={PULP} fill="#E9A08F" opacity=".85" />],
@@ -29,6 +53,10 @@ const LAYERS: Record<string, [string, ReactNode]> = {
   gutta: ["grow", <path key="gp" d={PULP} fill="url(#xGp)" />],
   debris: ["parts", <g key="d"><circle cx="188" cy="190" r="3" fill="#C24F33" /><circle cx="212" cy="210" r="2.5" fill="#C24F33" /><circle cx="200" cy="170" r="2" fill="#C24F33" /></g>],
   gum: ["", <g key="gu"><path d="M14 214C60 204 104 206 126 220c4 20 6 40 8 62L14 296z" fill="url(#xGu)" /><path d="M386 214C340 204 296 206 274 220c-4 20-6 40-8 62L386 296z" fill="url(#xGu)" /></g>],
+  gumLine: ["", <path key="gL" d="M14 220C70 208 150 210 196 224C244 238 322 228 386 216L386 272C260 264 140 266 14 272z" fill="url(#xGu)" />],
+  suture: ["", <g key="su" fill="none" stroke="#2B211D" strokeWidth="2.5" strokeLinecap="round"><path d="M262 218l14 16M276 218l-14 16M290 220l14 16M304 220l-14 16M318 220l14 16M332 220l-14 16" /></g>],
+  swell: ["", <ellipse key="sw" cx="322" cy="228" rx="44" ry="16" fill="#C9452E" />],
+  mend: ["", <g key="md"><ellipse cx="290" cy="322" rx="40" ry="48" fill="#E9C7B4" opacity=".3" /><path d="M262 214c14-8 40-10 60-4" fill="none" stroke="#FFD0BF" strokeWidth="4" strokeLinecap="round" /></g>],
   gumRed: ["inf", <g key="gr"><path d="M14 210C60 198 104 200 130 216c6 22 6 44 6 66L14 296z" fill="#C9452E" /><path d="M386 210C340 198 296 200 270 216c-6 22-6 44-6 66L386 296z" fill="#C9452E" /><path d="M110 214c6-6 14-4 20 2M290 214c-6-6-14-4-20 2" fill="none" stroke="#F4AE96" strokeWidth="3" strokeLinecap="round" /></g>],
   gumLow: ["", <g key="gl"><path d="M14 262C60 252 104 254 128 266c4 16 6 30 6 50L14 330z" fill="url(#xGu)" /><path d="M386 262C340 252 296 254 272 266c-4 16-6 30-6 50L386 330z" fill="url(#xGu)" /></g>],
   pocket: ["", <g key="pk"><path d="M128 220c4 20 6 40 8 62l-12 4c-2-22-4-44-10-64z M272 220c-4 20-6 40-8 62l12 4c2-22 4-44 10-64z" fill="#1E1411" opacity=".85" /></g>],
@@ -38,6 +66,8 @@ const LAYERS: Record<string, [string, ReactNode]> = {
   cavity: ["", <path key="cv" d="M146 90c8-10 22-8 26 2 4 12-4 24-16 22-10-2-16-14-10-24z" fill="#5E3B24" stroke="#3B2620" strokeWidth="2" />],
   prep: ["", <path key="pr" d="M144 88c10-10 26-8 30 4 2 14-6 26-18 24-12-2-18-16-12-28z" fill="#2A1B16" />],
   filling: ["", <path key="fl" d="M144 88c10-10 26-8 30 4 2 14-6 26-18 24-12-2-18-16-12-28z" fill="#F4ECE0" stroke="#E8744F" strokeWidth="2" />],
+  varnish: ["", <g key="va"><path d={CROWN} fill="rgba(255,226,140,.55)" stroke="#F2D06B" strokeWidth="5" /><path className="glow" d="M140 100c20-14 40-10 50 0" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" /></g>],
+  sealant: ["", <path key="se" d="M134 96c14-8 30-4 40 4 10 8 40 8 52 0 10-8 26-12 40-4" fill="none" stroke="#E8744F" strokeWidth="7" strokeLinecap="round" />],
   broken: ["", <g key="bk"><path d="M226 66c20-8 52-2 62 30l6 40-30 6-10-24-18 6-14-28z" fill={BG} /><path d="M212 90l14 28 18-6 10 24 30-6" fill="none" stroke="#2B211D" strokeWidth="2.5" strokeLinejoin="round" /></g>],
   stump: ["", <g key="sm"><path d={CROWN} fill={BG} /><path d="M140 214c-6-30-6-60 2-84 6-16 20-22 58-22s52 6 58 22c8 24 8 54 2 84-36-8-84-8-120 0z" fill="url(#xDe)" stroke="#2B211D" strokeWidth="2" /></g>],
   tempCrown: ["drop", <path key="tc" d={CROWN} fill="#E9DCCB" stroke="#CDB9AD" strokeWidth="3" strokeDasharray="8 6" />],
@@ -61,6 +91,9 @@ const LAYERS: Record<string, [string, ReactNode]> = {
 };
 const BASE = ["bone", "body", "pulp", "gum"];
 
+/** Names in `show` that restyle the drawing instead of adding a layer. */
+const MODS = ["crooked", "braces", "yellow", "chipped", "gappy", "worn", "lifted"];
+
 export function SceneArt({ show, layers, step = 0, base: baseIn, viewBox = "0 0 400 500" }: {
   /** layers visible now */ show: string[];
   /** every layer this scene uses (rendered with fades); defaults to show */ layers?: string[];
@@ -70,7 +103,7 @@ export function SceneArt({ show, layers, step = 0, base: baseIn, viewBox = "0 0 
   const use = new Set([...base, ...(layers ?? show)]);
   const on = new Set(show);
   return (
-    <svg viewBox={viewBox} aria-hidden="true" data-s={step}>
+    <svg viewBox={viewBox} aria-hidden="true" data-s={step} className={show.filter((m) => MODS.includes(m)).join(" ") || undefined}>
       {Object.entries(LAYERS).filter(([k]) => use.has(k)).map(([k, [cls, art]]) =>
         base.includes(k) ? <g key={k}>{art}</g> : <g key={k} className={`o ${cls}${on.has(k) ? " on" : ""}`}>{art}</g>
       )}

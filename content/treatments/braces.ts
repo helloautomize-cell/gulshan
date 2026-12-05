@@ -1,0 +1,181 @@
+import type { Treatment } from "../types";
+
+const braces: Treatment = {
+  slug: "braces-pitampura",
+  title: "Braces and Clear Aligners in Pitampura, Delhi",
+  description: "Braces and clear aligners at Ritual Dentistry, Pitampura: metal, ceramic and aligner options, the right age, how long treatment takes, retainers and care, explained by Dr. Smita Saraf.",
+  crumb: "Braces and aligners",
+  hero: {
+    lab: "Straighter teeth · Pitampura, Delhi",
+    h1: ["Braces and aligners, for a bite that ", "fits", "."],
+    lead: "Orthodontic treatment gently moves teeth into a healthier, more even position, using fixed braces or removable clear aligners. At Ritual Dentistry it begins with photos, records and a careful bite check, and you see the plan and its timeline before anything is fitted.",
+    img: "/img/consult.webp",
+    alt: "Consultation room at Ritual Dentistry with a screen for treatment planning",
+    book: "Hello Ritual Dentistry, I would like to ask about braces or aligners.",
+    disc: {
+      viewBox: "20 100 360 310",
+      base: ["archGum", "archTeeth"],
+      frames: [
+        { label: "Crowded", color: "#C9452E", show: ["crooked"] },
+        { label: "Braces", color: "#8C98A3", show: ["crooked", "braces", "wire"] },
+        { label: "Aligned", color: "#E8744F", show: ["retainer"] },
+      ],
+    },
+  },
+  facts: [
+    { dt: "Options", dd: "Metal, ceramic, aligners" },
+    { dt: "Typical length", dd: "12 to 24 months" },
+    { dt: "Check-ups", dd: "Every 4 to 8 weeks" },
+    { dt: "Afterwards", dd: "Retainers" },
+  ],
+  signs: {
+    lab: "Could braces help?",
+    h: ["Signs your bite could be ", "better", "."],
+    lead: "Straight teeth are about more than looks. Tap what applies to you or your child, and see whether an assessment makes sense now.",
+    items: [
+      { icon: "crowd", k: "Crowded or overlapping teeth", b: "Crowded or overlapping teeth", s: "Hard to clean between" },
+      { icon: "gap", k: "Gaps between teeth", b: "Gaps between teeth", s: "Front or back" },
+      { icon: "bite", k: "Top teeth stick out or bite is deep", b: "Teeth stick out, or a deep bite", s: "Upper teeth far ahead" },
+      { icon: "jaw", k: "Teeth do not meet properly when biting", b: "Teeth do not meet properly", s: "Crossbite or open bite", dark: true },
+      { icon: "thumb", k: "A child with a thumb or dummy habit", b: "A thumb or dummy habit", s: "After age 6 or 7" },
+      { icon: "kid", k: "A child aged 7 or older who has not had a bite check", b: "Child aged 7, no bite check yet", s: "Early check, not early braces" },
+    ],
+    res: {
+      none: ["Tap what applies.", "Pick one or more. Nothing is sent until you press the WhatsApp button."],
+      few: ["An orthodontic check may help.", "A short assessment with photos shows whether treatment would help, and when is the right time to start."],
+      many: ["Worth an assessment soon.", "Several of these together often mean the bite would benefit from treatment, especially while a child is still growing."],
+      urgent: ["Worth an assessment soon.", "Bite problems are not emergencies, but some are easier to correct while the jaw is still growing."],
+    },
+    ask: "Hello Ritual Dentistry, I would like a braces or aligner assessment.",
+  },
+  scenes: {
+    h: ["Five scenes, one ", "straighter", " smile."],
+    cap: "Simplified front view of the teeth. Every plan is made from your own records.",
+    base: ["archGum", "archTeeth"],
+    viewBox: "0 90 400 330",
+    steps: [
+      { h: ["Records and a ", "plan"], p: "Photos, X-rays and a scan or moulds of your teeth show how they fit together. Dr. Smita explains what can be changed, how, and how long it may take.", show: ["crooked", "scan"] },
+      { h: ["Fit the ", "brackets"], p: "Small brackets are bonded to each tooth. Fitting does not hurt, takes about an hour and needs no injections.", show: ["crooked", "braces"] },
+      { h: ["Thread the ", "wire"], p: "A thin, springy wire links the brackets and applies gentle, steady pressure. Teeth may feel tender for a few days after each adjustment.", show: ["crooked", "braces", "wire"] },
+      { h: ["Move, ", "gradually"], p: "Every few weeks the wire is adjusted or changed. Slowly, teeth move through the bone into their planned positions.", show: ["braces", "wire"] },
+      { h: ["Hold it ", "there"], p: "Once the teeth are in place, the braces come off and retainers keep them there while the bone and gums settle around them.", show: ["retainer", "sparkle"] },
+    ],
+  },
+  rooms: {
+    h: ["Your first braces visit, room by ", "room", "."],
+    lead: "An example of the first assessment. Fitting happens on a separate day once you have chosen your option.",
+    items: [
+      { t: "10:00", room: "reception", b: "Reception", x: "A short health form. Children come with a parent." },
+      { t: "10:05", room: "consult", b: "Consultation room", x: "What bothers you about your teeth, and your goals." },
+      { t: "10:15", room: "operatory", b: "Treatment room", x: "Bite check, photos and a scan or moulds." },
+      { t: "10:35", room: "xray", b: "X-ray room", x: "X-rays of the teeth and jaws, if needed." },
+      { t: "10:45", room: "consult", b: "Consultation room", x: "Options, timeline and costs explained in writing." },
+    ],
+  },
+  myths: {
+    h: ["What people ", "believe", " about braces."],
+    items: [
+      { q: "\"I am too old for braces.\"", a: "Teeth can be moved at any age if the gums and bone are healthy. Many adults choose clear aligners or tooth-coloured braces." },
+      { q: "\"Aligners work for every case.\"", a: "Aligners suit many cases, but some movements are more reliable with fixed braces. We explain which suits your teeth, and why." },
+      { q: "\"Braces hurt all the time.\"", a: "Teeth feel tender for a few days after fitting and after adjustments. Most of the time, braces are simply something you get used to." },
+      { q: "\"Once the braces are off, I am done.\"", a: "Teeth tend to drift back. Wearing retainers as advised, often at night for the long term, keeps your result." },
+      { q: "\"My child must wait until all adult teeth are in.\"", a: "A check around age 7 can spot problems early. Most children start treatment later, but a few benefit from early guidance." },
+    ],
+  },
+  how: {
+    h: ["Careful at every ", "step", "."],
+    lead: "How orthodontic treatment is planned and followed at Ritual Dentistry.",
+    diag: { img: "/img/consult.webp", alt: "Consultation room with a screen for photos and X-rays", lab: "Records first", h: "Photos, scans and X-rays, before any plan.", p: "Your records show exactly how your teeth and jaws fit, so the plan and timeline are realistic." },
+    est: { lab: "Costs before commitment", h: "The full course, priced in writing.", rows: ["Assessment and records", "Braces or aligners", "Adjustment visits", "Retainers"], note: "Cost depends on the option chosen and how complex the movement is." },
+    comfort: { lab: "Comfort, explained", h: "No injections to fit braces.", p: "Tender teeth settle within days." },
+    pace: { lab: "Option", h: "Fixed, or removable.", opts: [["Braces", "Metal or tooth-coloured ceramic brackets stay on all the time and handle a wide range of movements."], ["Aligners", "Clear, removable trays changed every week or two. They must be worn about 22 hours a day to work."]] },
+    tool: { lab: "Progress", h: "Checked every few weeks." },
+    extra: { lab: "Crowns or missing teeth too?", h: "Braces as part of a bigger plan.", p: "Sometimes teeth are moved first to make room for an implant, crown or veneer. We plan the whole sequence together." },
+  },
+  compare: {
+    lab: "Braces or aligners?",
+    h: ["Two ways to ", "straighten", "."],
+    lead: "Both move teeth well when they suit the case. Hover or tap a side to compare.",
+    note: "A general comparison. Which option suits you depends on the movements your teeth need.",
+    a: { title: ["Fixed ", "braces", ""], icon: "t-brace", rows: [["Visible", "Metal, or tooth-coloured ceramic"], ["Removable", "No, always working"], ["Suits", "Simple to complex cases"], ["Food", "Avoid hard and sticky"]] },
+    b: { title: ["Clear ", "aligners", ""], icon: "t-cos", rows: [["Visible", "Nearly invisible"], ["Removable", "Yes, to eat and brush"], ["Suits", "Mild to moderate cases"], ["Food", "No limits, trays out"]] },
+  },
+  after: {
+    h: ["Living with braces, ", "step", " by step."],
+    lead: "Slide along to see what to expect, and when to call us.",
+    steps: [
+      ["First days", "Teeth feel tender.", "Soft food and a pain reliever, if needed, help. Orthodontic wax smooths any bracket rubbing on your cheek."],
+      ["First weeks", "You get used to them.", "Speech and eating feel normal again. Clean carefully around each bracket after meals."],
+      ["Every 4 to 8 weeks", "Adjustment visits.", "The wire is adjusted or changed and progress is checked. Teeth may feel tender for a day or two afterwards."],
+      ["Braces off", "Retainers start.", "Wear your retainers exactly as advised. The first months after braces matter most for keeping your result."],
+      ["Long term", "Keep wearing them at night.", "Teeth move throughout life. Night-time retainer wear keeps them where they are."],
+    ],
+    call: ["A wire is poking your cheek", "A bracket has come loose", "An aligner cracks or no longer fits", "A retainer is lost or broken"],
+  },
+  guide: {
+    h: ["The full guide to ", "braces and aligners", "."],
+    intro: "Teeth that are crowded, gapped or do not meet properly can be harder to clean, can wear unevenly and can affect how you feel about your smile. Orthodontic treatment moves them slowly and safely into a better position. This guide explains the options, the right time to start, how long it takes and how to keep your result for life.",
+    sections: [
+      { id: "why", h: "Why straighten teeth", body: [
+        "Orthodontic treatment improves how your teeth look and how they work. Crowded teeth trap plaque and are more prone to decay and gum disease. Teeth that stick out are more likely to be chipped in a fall. A bite where teeth do not meet evenly can lead to uneven wear, broken fillings or jaw discomfort.",
+        "For many people the change in confidence matters just as much. There is no right or wrong reason to want straighter teeth, as long as the treatment is planned carefully.",
+      ] },
+      { id: "how", h: "How teeth move", body: [
+        "Teeth sit in the jawbone, held by a thin ligament. When gentle, steady pressure is applied, the bone on one side slowly breaks down and new bone forms on the other, so the tooth moves through the jaw. This takes time, which is why treatment lasts months rather than weeks.",
+        "Moving teeth too fast can harm the roots and gums, so forces are kept light and progress is checked regularly.",
+      ] },
+      { id: "options", h: "Your options", body: [
+        { h: "Metal braces" },
+        "Small stainless steel brackets bonded to the teeth and linked by a wire. They are strong, reliable and suit a wide range of problems.",
+        { h: "Ceramic braces" },
+        "Work in the same way as metal braces but the brackets are tooth-coloured, so they are less noticeable.",
+        { h: "Clear aligners" },
+        "A series of thin, clear plastic trays, each one moving the teeth a little. They are removed to eat and brush, which makes cleaning easier, but they only work if worn for about 22 hours every day.",
+        { note: "The least visible option is not always the right one for your teeth. Dr. Smita will explain which options can achieve the result you want." },
+      ] },
+      { id: "age", h: "The right age", body: [
+        "Orthodontic organisations recommend that children have a bite check by around age 7, when the first adult teeth are coming through. Most children who need braces start between 10 and 14, but an early check can catch problems such as crossbites or habits that are easier to guide while the jaw is growing.",
+        "Adults can have orthodontic treatment at any age, provided their gums and bone are healthy. Gum disease should be treated and stable before teeth are moved.",
+      ] },
+      { id: "time", h: "How long treatment takes", body: [
+        "Most courses of treatment take between 12 and 24 months, depending on how far the teeth need to move and how well instructions are followed. Simple cases can be quicker. Complex bites, or cases that involve jaw growth, can take longer.",
+        "Missed appointments, broken brackets and aligners not worn enough are the most common reasons treatment takes longer than planned.",
+      ] },
+      { id: "care", h: "Caring for teeth during treatment", body: [
+        { ul: ["Brush after meals, around each bracket and along the gum line", "Use interdental brushes or floss threaders to clean under the wire", "Avoid hard, sticky and chewy food such as toffee, nuts and corn on the cob", "Cut fruit and crunchy food into small pieces", "Keep sugary drinks to a minimum, and never sip them while wearing aligners"] },
+        "Plaque left around brackets can cause white marks on the teeth that remain after braces come off. Good cleaning prevents this.",
+      ] },
+      { id: "retain", h: "Retainers: keeping your result", body: [
+        "Once teeth have moved, they tend to drift back, and teeth continue to shift slowly throughout life. Retainers hold them in place. They can be removable, worn at night, or a thin wire bonded behind the front teeth.",
+        "Wearing retainers as advised is the single most important thing you can do to keep your new smile. Many people wear them at night for the long term.",
+      ] },
+    ],
+  },
+  faq: {
+    h: ["Braces ", "questions", "."],
+    items: [
+      { q: "Do braces hurt?", a: "Fitting them does not hurt and needs no injections. Teeth usually feel tender for a few days after fitting and after adjustments." },
+      { q: "How long will I need braces?", a: "Most treatment takes 12 to 24 months. Your plan gives an estimate based on your own teeth." },
+      { q: "Am I a good candidate for clear aligners?", a: "Aligners suit many mild to moderate cases in adults and teenagers. An assessment shows whether they can achieve the result you want." },
+      { q: "How much do braces cost in Pitampura?", a: "It depends on the option and how complex the treatment is. You get a written estimate covering the full course, including retainers." },
+      { q: "What age should my child see a dentist about braces?", a: "A bite check around age 7 is a good idea. Most children who need braces start later, but some problems are easier to correct early." },
+      { q: "Can adults have braces?", a: "Yes. Teeth can be moved at any age as long as the gums and bone are healthy." },
+      { q: "Do I have to wear retainers forever?", a: "Teeth keep shifting throughout life, so long-term night-time retainer wear is usually advised to keep your result." },
+      { q: "Which metro is closest to the clinic?", a: "Shakurpur on the Pink Line is about 1 km away. Kohat Enclave on the Red Line is about 1.5 km away." },
+    ],
+  },
+  related: [
+    { slug: "kids-dentistry-pitampura", why: "Early bite checks for children." },
+    { slug: "teeth-cleaning-pitampura", why: "Cleaning around brackets." },
+    { slug: "smile-makeover-pitampura", why: "Braces as part of a bigger plan." },
+    { slug: "cosmetic-dentistry-pitampura", why: "Finishing touches after straightening." },
+    { slug: "teeth-whitening-pitampura", why: "Brightening once braces are off." },
+  ],
+  cta: { lab: "Thinking about straighter teeth?", h: ["Book a ", "braces", " assessment."], p: "Message us with your age, or your child's, and what you would like to change. The clinic will confirm a time." },
+  sources: [
+    { name: "American Association of Orthodontists: Orthodontics for children", url: "https://aaoinfo.org/child-orthodontics/" },
+    { name: "NHS: Orthodontics", url: "https://www.nhs.uk/tests-and-treatments/orthodontics/" },
+    { name: "UAB School of Dentistry: Children's early orthodontic evaluation at age 7", url: "https://www.uab.edu/dentistry/home/patients/education/patient-education/childrens-early-orthodontic-evaluation-age-7" },
+  ],
+};
+export default braces;
