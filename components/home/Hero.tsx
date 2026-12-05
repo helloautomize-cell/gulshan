@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import { site, wa } from "@/lib/site-config";
-import Cf from "@/components/Cf";
 import OpenStatus from "@/components/OpenStatus";
 
 export default function Hero() {
   return (
 <section className="hero g">
-<div className="ghost" id="ghost" aria-hidden="true">ritual</div>
 <div className="w">
-<div className="mast lab"><span>The smile issue</span><span>Pitampura, Delhi · Est. <Cf>CONFIRM year</Cf></span><span>Family and restorative dentistry</span></div>
+<div className="mast lab"><span>The smile issue</span><span>Pitampura, Delhi · Dr. Smita Saraf, BDS</span><span>Family and restorative dentistry</span></div>
 <div className="hero-g">
 <div>
 <OpenStatus id="status" />
@@ -20,9 +18,14 @@ export default function Hero() {
 </div>
 <div className="hours">A-11, 2nd Floor, Maharana Pratap Enclave, near Ram Mandir</div>
 </div>
-<figure className="port" style={{margin:0}}>
-<div className="arch"><img src="/img/dr-smita.webp" alt="Dr. Smita Saraf in a black Ritual Dentistry uniform, arms folded" width="1023" height="1537" fetchPriority="high"/></div>
-<figcaption>Dr. Smita Saraf, founder, photographed at the clinic</figcaption>
+<figure className="cover" id="cover">
+<span className="cv-rail lab" aria-hidden="true">Dr. Smita Saraf · BDS · In practice since 2011</span>
+<div className="cv-stage">
+<svg className="cv-rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="160" className="d"/><circle cx="200" cy="200" r="124"/><circle cx="200" cy="4" r="5" className="dot"/></svg>
+<div className="cv-arch" aria-hidden="true"/>
+<img className="cv-img" src="/img/dr-smita-cut.webp" srcSet="/img/dr-smita-cut-480.webp 480w, /img/dr-smita-cut-640.webp 640w, /img/dr-smita-cut.webp 814w" sizes="(max-width:600px) 290px, (max-width:900px) 400px, 440px" alt="Dr. Smita Saraf, founder of Ritual Dentistry, in her clinic uniform with arms folded" width="814" height="1357" fetchPriority="high"/>
+</div>
+<figcaption className="cv-cap"><b>Dr. Smita Saraf</b><span>Founder and lead dentist · DSDC Reg. No. A-14783</span></figcaption>
 </figure>
 </div>
 <div className="facts">

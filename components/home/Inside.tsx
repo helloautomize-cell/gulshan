@@ -73,12 +73,12 @@ export default function Inside() {
 </div>
 </div>
 <div className="ex-tabs" role="tablist" id="extabs">
-<button className="on" data-c="enamel" type="button"><span>i.</span>Enamel</button>
-<button data-c="pulp" type="button"><span>ii.</span>The nerve</button>
-<button data-c="gum" type="button"><span>iii.</span>Gums</button>
-<button data-c="bone" type="button"><span>iv.</span>Root and bone</button>
-<button data-c="bite" type="button"><span>v.</span>Your bite</button>
-<button data-c="kid" type="button"><span>vi.</span>Little teeth</button>
+<button className="on" data-c="enamel" type="button" role="tab" aria-selected="true"><span>i.</span>Enamel</button>
+<button data-c="pulp" type="button" role="tab" aria-selected="false"><span>ii.</span>The nerve</button>
+<button data-c="gum" type="button" role="tab" aria-selected="false"><span>iii.</span>Gums</button>
+<button data-c="bone" type="button" role="tab" aria-selected="false"><span>iv.</span>Root and bone</button>
+<button data-c="bite" type="button" role="tab" aria-selected="false"><span>v.</span>Your bite</button>
+<button data-c="kid" type="button" role="tab" aria-selected="false"><span>vi.</span>Little teeth</button>
 </div>
 </div>
 </section>

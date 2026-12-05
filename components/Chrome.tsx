@@ -9,7 +9,7 @@ export function Util() {
     <div className="util g"><div className="w">
       <span>Dental emergency with swelling or trouble breathing? Call <b>108</b> or <b>112</b></span>
       <span className="hide-m">{site.hours.text} · {site.hours.sunday} · <a href={site.phone.tel}>{site.phone.display}</a>{" "}
-        <span className="sz"><button type="button" data-sz="17" aria-label="Normal text size">A</button><button type="button" data-sz="19" aria-label="Larger text">A+</button></span>
+        <span className="sz"><button type="button" data-sz="17" aria-label="A, normal text size">A</button><button type="button" data-sz="19" aria-label="A+, larger text">A+</button></span>
       </span>
     </div></div>
   );
@@ -18,7 +18,7 @@ export function Util() {
 export function Header() {
   return (
     <header className="top g" id="hdr"><div className="w">
-      <Link className="logo" href="/" aria-label="Ritual Dentistry home"><img src="/img/logo.png" alt="Ritual Dentistry" width="600" height="268" /></Link>
+      <Link className="logo" href="/" aria-label="Ritual Dentistry home"><img src="/img/logo.webp" alt="Ritual Dentistry" width="600" height="268" /></Link>
       <NavMenu />
       <a className="btn p" href={wa(BOOK_TEXT)} target="_blank" rel="noopener">Book a visit<span className="ic"><svg className="i"><use href="#i-ar" /></svg></span></a>
     </div></header>
@@ -38,16 +38,16 @@ export function Footer() {
         <p className="fq">&quot;A treatment plan only works when you fully understand it.&quot;<span>{site.doctor.name}, founder</span></p>
         <div className="fg">
           <div>
-            <img src="/img/logo.png" alt="Ritual Dentistry" width="600" height="268" loading="lazy" />
+            <img src="/img/logo.webp" alt="Ritual Dentistry" width="600" height="268" loading="lazy" />
             <p>{site.address.line1},<br />{site.address.line2}, {site.address.city} {site.address.pin}</p>
             <p>{site.hours.text} · {site.hours.sunday}</p>
             <p><a href={site.phone.tel}>{site.phone.display}</a> · <a href={wa()}>WhatsApp</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
           </div>
-          <div><h4>Treatments</h4><ul>
+          <div><h2>Treatments</h2><ul>
             {FOOT_T.map((s) => { const t = TREATMENTS.find((x) => x.slug === s)!; return <li key={s}><Link href={href(s)}>{t.name}</Link></li>; })}
             <li><Link href="/treatments/">All treatments</Link></li>
           </ul></div>
-          <div><h4>Patients</h4><ul>
+          <div><h2>Patients</h2><ul>
             <li><Link href={site.doctor.slug}>About Dr. Smita</Link></li>
             <li><Link href="/plan-your-visit/">Plan your visit</Link></li>
             <li><Link href="/visiting-from-outside-delhi/">Coming from outside Delhi</Link></li>
@@ -55,7 +55,7 @@ export function Footer() {
             <li><Link href="/book/">Book or contact</Link></li>
             <li><a href={site.maps.link} target="_blank" rel="noopener">See us on Google Maps</a></li>
           </ul></div>
-          <div><h4>Policies</h4><ul>
+          <div><h2>Policies</h2><ul>
             {POLICIES.map(([t, h]) => <li key={h}><Link href={h}>{t}</Link></li>)}
           </ul></div>
         </div>
@@ -65,6 +65,15 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export function FloatDock() {
+  return (
+    <div className="dock" role="complementary" aria-label="Book or message the clinic">
+      <a className="dock-b" href={wa(BOOK_TEXT)} target="_blank" rel="noopener"><svg className="i"><use href="#s-cal" /></svg><span>Book a visit</span></a>
+      <a className="dock-w" href={wa()} target="_blank" rel="noopener" aria-label="Message the clinic on WhatsApp"><svg className="i"><use href="#i-wa" /></svg><span>WhatsApp us</span></a>
+    </div>
   );
 }
 

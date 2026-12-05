@@ -19,9 +19,9 @@ export default function HomeFx() {
     $("#week").innerHTML = days.map((d, i) => `<div class="${i === td ? "today" : ""}"><i class="${i === 6 ? "sun" : ""}" style="transition-delay:${i * 70}ms"></i>${d}</div>`).join("");
     $("#wkHead").textContent = td === 6 ? "Today: by appointment" : "Today: 10 am to 8 pm";
 
-    /* ghost parallax */
-    const ghost = $("#ghost");
-    L.on(window, "scroll", () => L.raf(() => { const y = scrollY; if (!RM && y < 1200) ghost.style.transform = `translateY(${y * 0.25}px)`; }), { passive: true });
+    /* cover parallax */
+    const cov = $("#cover");
+    if (cov && !RM && matchMedia("(pointer:fine)").matches) L.on(cov.parentElement!, "pointermove", (ev) => { const e = ev as PointerEvent; L.raf(() => { cov.style.setProperty("--mx", String(e.clientX / innerWidth - 0.5)); cov.style.setProperty("--my", String(e.clientY / innerHeight - 0.5)); }); }, { passive: true });
 
     /* story */
     const tabs = $$(".tab"), txts = $$("#sttxt>div"), frs = $$("#frames .frame"), bars = tabs.map((t) => t.querySelector("i") as HTMLElement);
@@ -41,7 +41,7 @@ export default function HomeFx() {
     /* explainer */
     const fig = $("#exfig");
     const map: Record<string, string[]> = { enamel: ["enamel"], pulp: ["pulp"], gum: ["gum"], bone: ["bone"], bite: ["bite", "enamel"], kid: ["kid"] };
-    const setCh = (c: string) => { fig.dataset.c = c; $$("#extabs button").forEach((b) => b.classList.toggle("on", b.dataset.c === c)); $$("#extxt>div").forEach((d) => d.classList.toggle("on", d.dataset.c === c)); fig.querySelectorAll<HTMLElement>(".layer").forEach((l) => l.classList.toggle("hi", map[c].includes(l.dataset.l!))); fig.querySelectorAll<HTMLElement>(".pill").forEach((p) => p.classList.toggle("on", p.dataset.p === c)); };
+    const setCh = (c: string) => { fig.dataset.c = c; $$("#extabs button").forEach((b) => { b.classList.toggle("on", b.dataset.c === c); b.setAttribute("aria-selected", String(b.dataset.c === c)); }); $$("#extxt>div").forEach((d) => d.classList.toggle("on", d.dataset.c === c)); fig.querySelectorAll<HTMLElement>(".layer").forEach((l) => l.classList.toggle("hi", map[c].includes(l.dataset.l!))); fig.querySelectorAll<HTMLElement>(".pill").forEach((p) => p.classList.toggle("on", p.dataset.p === c)); };
     let auto = !RM, ci = 0, vis = false; const order = ["enamel", "pulp", "gum", "bone", "bite", "kid"];
     $$("#extabs button").forEach((b) => L.on(b, "click", () => { setCh(b.dataset.c!); ci = order.indexOf(b.dataset.c!); auto = false; }));
     setCh("enamel");

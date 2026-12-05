@@ -29,7 +29,7 @@ export default function PostPage({ p }: { p: Post }) {
           <h1><T h={p.hero.h1} /></h1>
           <p className="lead">{p.hero.dek}</p>
           <div className="bl-meta">
-            <img src="/img/dr-smita.webp" alt="" width="48" height="48" />
+            <img src="/img/dr-smita-sm.webp" alt="" width="48" height="48" />
             <div><b>Written and reviewed by <Link href={site.doctor.slug}>{site.doctor.name}</Link></b><span>{fmt(p.published)}{p.updated && <> · Reviewed {fmt(p.updated)}</>} · {Math.max(3, Math.round(words(p) / 220))} min read · {site.doctor.degrees}, Reg. No. {site.doctor.reg}</span></div>
           </div>
         </div>

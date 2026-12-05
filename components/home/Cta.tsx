@@ -16,7 +16,7 @@ export default function Cta() {
 </div>
 </div>
 <div className="pass rv" aria-label="Visit details card">
-<div className="ph"><span className="lab" style={{color:'#D9C6BA'}}>Your visit pass</span><img src="/img/logo.png" alt="" width="600" height="268"/></div>
+<div className="ph"><span className="lab" style={{color:'#D9C6BA'}}>Your visit pass</span><img src="/img/logo.webp" alt="" width="600" height="268"/></div>
 <div className="pb">
 <div><span className="lab">Today</span><b id="passStatus"><OpenStatus plain /></b></div>
 <div><span className="lab">Where</span>A-11, 2nd Floor, Maharana Pratap Enclave, Pitampura</div>

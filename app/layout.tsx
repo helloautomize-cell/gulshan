@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Defs from "@/components/Defs";
 import SiteFx from "@/components/SiteFx";
-import { Util, Header, Footer, MobileBar } from "@/components/Chrome";
+import { Util, Header, Footer, MobileBar, FloatDock } from "@/components/Chrome";
 import { site } from "@/lib/site-config";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], display: "swap" });
+/* Fraunces, subset to Latin and pinned at optical size 96 (weights 400 to 600) to keep the download small. */
+const fraunces = localFont({ variable: "--font-fraunces", display: "swap", fallback: ["Georgia", "serif"], src: [
+  { path: "./fonts/fraunces.woff2", weight: "400 600", style: "normal" },
+  { path: "./fonts/fraunces-italic.woff2", weight: "400 600", style: "italic" },
+] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -51,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <MobileBar />
+        <FloatDock />
         <SiteFx />
       </body>
     </html>

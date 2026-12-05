@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { ss, HERO_SIZES } from "@/lib/img";
 import type { Block, H3, Treatment } from "@/content/types";
 import { site, wa } from "@/lib/site-config";
 import { bySlug, href } from "@/lib/treatments";
@@ -50,7 +51,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
             <dl className="kf">{t.facts.map((f) => <div key={f.dt}><dt>{f.dt}</dt><dd>{f.dd}{f.confirm && <> <Cf>CONFIRM</Cf></>}</dd></div>)}</dl>
           </div>
           <figure className="rc-hr">
-            <div className="rc-photo"><img src={t.hero.img} alt={t.hero.alt} width="1200" height="896" fetchPriority="high" /></div>
+            <div className="rc-photo"><img src={t.hero.img} srcSet={ss(t.hero.img)} sizes={HERO_SIZES} alt={t.hero.alt} width="1200" height="896" fetchPriority="high" /></div>
             <div className="rc-disc" aria-hidden="true"><span className="rc-orb"><i /><i /></span>
               {frames.map((f, k) => <div key={k} className={`df hp p${k + 1}`}><SceneArt show={f.show} base={t.hero.disc.base} viewBox={t.hero.disc.viewBox} /></div>)}
             </div>
@@ -145,7 +146,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
       <section className="band alt g" id="faq">
         <div className="w faq">
           <aside className="nap rv rev-box">
-            <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Medically reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
+            <div className="rv-doc"><img src="/img/dr-smita-sm.webp" alt={site.doctor.name} width="64" height="64" loading="lazy" /><div><span className="lab">Medically reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
             <p className="sm" style={{ margin: 0 }}>Last reviewed <Cf>CONFIRM date</Cf>. This page explains {item.name.toLowerCase()} in general and does not replace an examination.</p>
             <a className="btn wa" href={wa(`Hello Ritual Dentistry, I have a question about ${item.name.toLowerCase()}.`)} target="_blank" rel="noopener"><svg className="i"><use href="#i-wa" /></svg>Ask a question</a>
           </aside>
@@ -168,7 +169,7 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         <div className="w cta">
           <div className="rv"><span className="lab">{t.cta.lab}</span><h2 style={{ marginTop: 16 }}><T h={t.cta.h} /></h2><p className="lead">{t.cta.p}</p>
             <div className="btns"><a className="btn p" href={wa(t.hero.book)} target="_blank" rel="noopener">Book on WhatsApp<Arr /></a><a className="btn s" href={site.phone.tel}><svg className="i"><use href="#i-ph" /></svg>Call the clinic</a></div></div>
-          <div className="pass rv"><div className="ph"><span className="lab" style={{ color: "#D9C6BA" }}>Your visit pass</span><img src="/img/logo.png" alt="" width="600" height="268" /></div>
+          <div className="pass rv"><div className="ph"><span className="lab" style={{ color: "#D9C6BA" }}>Your visit pass</span><img src="/img/logo.webp" alt="" width="600" height="268" /></div>
             <div className="pb"><div><span className="lab">Today</span><b><OpenStatus plain /></b></div><div><span className="lab">Where</span>{site.address.short}</div><div><span className="lab">Bring</span>Old X-rays, and a list of medicines you take</div></div>
             <div className="cut" /><div className="pf">Near {site.metro[0].name} Metro, {site.metro[0].line}.</div></div>
         </div>

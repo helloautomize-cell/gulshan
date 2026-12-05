@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <main id="top">
       <Hero /><Story /><Inside /><Finder /><Why /><Treatments /><Clinic /><Doctor />
-      <Numbers lab="Ritual Dentistry in numbers" h={["Small clinic, ", "steady", " hands."]} items={[
+      <Numbers lab="Ritual Dentistry in numbers" h={["Fifteen years of ", "steady", " hands."]} items={[
         { n: 15, suf: "yrs", k: "Experience", p: "Dr. Smita has been practising dentistry since 2011." },
         { n: 13, k: "Treatments", p: "From check-ups to full mouth rehabilitation, under one roof." },
         { n: 6, suf: "days", k: "Open weekly", p: "Monday to Saturday, 10 am to 8 pm. Sunday by appointment." },

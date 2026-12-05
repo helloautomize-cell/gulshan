@@ -8,9 +8,9 @@ export default function Story() {
 <span className="lab">Your first thirty minutes</span>
 <h2 style={{marginTop:'16px'}}>Every smile has a <em>story</em>.</h2>
 <div className="tabs" role="tablist">
-<button className="tab on" data-s="0" type="button"><span className="bar"><i></i></span>01 LISTEN</button>
-<button className="tab" data-s="1" type="button"><span className="bar"><i></i></span>02 LOOK</button>
-<button className="tab" data-s="2" type="button"><span className="bar"><i></i></span>03 PLAN</button>
+<button className="tab on" data-s="0" type="button" role="tab" aria-selected="true"><span className="bar"><i></i></span>01 LISTEN</button>
+<button className="tab" data-s="1" type="button" role="tab" aria-selected="false"><span className="bar"><i></i></span>02 LOOK</button>
+<button className="tab" data-s="2" type="button" role="tab" aria-selected="false"><span className="bar"><i></i></span>03 PLAN</button>
 </div>
 <div className="st-txt" id="sttxt">
 <div className="on"><h3>First, she <em>listens</em>.</h3><p>You tell Dr. Smita what bothers you, in your own words. When it started, what makes it worse, what worries you. Nothing is examined until you have finished.</p></div>

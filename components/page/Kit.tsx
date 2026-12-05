@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { ss, HERO_SIZES, GAL_SIZES } from "@/lib/img";
 import type { ReactNode } from "react";
 import type { Block, H3 } from "@/content/types";
 import { site, wa } from "@/lib/site-config";
@@ -38,7 +39,7 @@ export function PHero({ lab, h1, lead, img, alt, facts, icon, book, children }: 
           <dl className="kf">{facts.map((f) => <div key={f.dt}><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}</dl>
         </div>
         <figure className="rc-hr">
-          <div className="rc-photo"><img src={img} alt={alt} width="1200" height="896" fetchPriority="high" /></div>
+          <div className="rc-photo"><img src={img} srcSet={ss(img)} sizes={HERO_SIZES} alt={alt} width="1200" height="896" fetchPriority="high" /></div>
           <div className="rc-disc ph-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><use href={"#" + icon} /></svg></div>
         </figure>
       </div>
@@ -75,7 +76,7 @@ export function Faq({ h, items, ask, alt }: { h: H3; items: { q: string; a: Reac
     <section className={`band g${alt ? " alt" : ""}`} id="faq">
       <div className="w faq">
         <aside className="nap rv rev-box">
-          <div className="rv-doc"><img src="/img/dr-smita.webp" alt={site.doctor.name} loading="lazy" /><div><span className="lab">Reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
+          <div className="rv-doc"><img src="/img/dr-smita-sm.webp" alt={site.doctor.name} width="64" height="64" loading="lazy" /><div><span className="lab">Reviewed by</span><b>{site.doctor.name}</b><span className="sm">{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span></div></div>
           <p className="sm" style={{ margin: 0 }}>Still unsure? The clinic answers WhatsApp messages during opening hours.</p>
           <a className="btn wa" href={wa(ask)} target="_blank" rel="noopener"><svg className="i"><use href="#i-wa" /></svg>Ask a question</a>
         </aside>
@@ -94,7 +95,7 @@ export function Cta({ lab, h, p, book, alt }: { lab: string; h: H3; p: string; b
       <div className="w cta">
         <div className="rv"><span className="lab">{lab}</span><h2 style={{ marginTop: 16 }}><T h={h} /></h2><p className="lead">{p}</p>
           <div className="btns"><a className="btn p" href={wa(book)} target="_blank" rel="noopener">Book on WhatsApp<Arr /></a><a className="btn s" href={site.phone.tel}><svg className="i"><use href="#i-ph" /></svg>Call the clinic</a></div></div>
-        <div className="pass rv"><div className="ph"><span className="lab" style={{ color: "#D9C6BA" }}>Your visit pass</span><img src="/img/logo.png" alt="" width="600" height="268" /></div>
+        <div className="pass rv"><div className="ph"><span className="lab" style={{ color: "#D9C6BA" }}>Your visit pass</span><img src="/img/logo.webp" alt="" width="600" height="268" /></div>
           <div className="pb"><div><span className="lab">Today</span><b><OpenStatus plain /></b></div><div><span className="lab">Where</span>{site.address.short}</div><div><span className="lab">Bring</span>Old X-rays, and a list of medicines you take</div></div>
           <div className="cut" /><div className="pf">Near {site.metro[0].name} Metro, {site.metro[0].line}.</div></div>
       </div>
@@ -114,7 +115,7 @@ export function Gallery({ lab, h, lead, items, alt }: { lab: string; h: H3; lead
         <div className={`pgal n${items.length}`}>
           {items.map((x, k) => (
             <figure key={k} className={`rv${x.img ? "" : " ph-slot"}`} style={{ "--k": k }}>
-              {x.img ? <div className="pg-i"><img src={x.img} alt={x.alt ?? ""} loading="lazy" data-par="" /></div> : <div className="pg-i ph-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h8l3-4h10l3 4h8v24H8z" /><circle cx="24" cy="26" r="7" /></svg><span>Photo to come</span><b>{x.ph}</b></div>}
+              {x.img ? <div className="pg-i"><img src={x.img} srcSet={ss(x.img)} sizes={GAL_SIZES} alt={x.alt ?? ""} loading="lazy" data-par="" /></div> : <div className="pg-i ph-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h8l3-4h10l3 4h8v24H8z" /><circle cx="24" cy="26" r="7" /></svg><span>Photo to come</span><b>{x.ph}</b></div>}
               <figcaption>{x.cap}</figcaption>
             </figure>
           ))}

@@ -24,7 +24,7 @@ export default function Tour({ cap }: { cap: string }) {
 
   return (
     <figure className="tour rv" ref={box}><div className="tour-v">
-      <video ref={vid} muted loop playsInline preload="none" poster="/video/clinic-tour.webp" aria-label={cap} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+      <video ref={vid} muted loop playsInline preload="none" poster={on ? "/video/clinic-tour.webp" : undefined} aria-label={cap} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
         {on && <source src="/video/clinic-tour.webm" type="video/webm" />}
         {on && <source src="/video/clinic-tour.mp4" type="video/mp4" />}
       </video>
