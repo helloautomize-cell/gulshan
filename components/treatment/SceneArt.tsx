@@ -29,6 +29,17 @@ const LAYERS: Record<string, [string, ReactNode]> = {
   boneLow: ["", <g key="bl"><path d={BONE_LOW} fill="url(#xBoG)" /><path d={BONE_LOW} fill="url(#xTr)" opacity=".9" /></g>],
   archGum: ["", <g key="ag"><path d="M20 110q180-40 360 0v62q-180-30-360 0z" fill="url(#xGu)" /><path d="M40 392q160 40 320 0v-62q-160 26-320 0z" fill="url(#xGu)" /></g>],
   archTeeth: ["", <g key="at"><g className="row-up">{UP.map(([x, w], i) => upT(x, w, i))}</g><g className="row-lo">{LOW.map(([x, w], i) => loT(x, w, i))}</g></g>],
+  photo: ["", <g key="ph" fill="none" stroke="#FBF1EA" strokeWidth="4" strokeLinecap="round"><path d="M28 140v-30h30M372 140v-30h-30M28 374v30h30M372 374v30h-30" /><circle className="glow" cx="356" cy="126" r="6" fill="#E8744F" stroke="none" /></g>],
+  shade: ["", <g key="sh" transform="rotate(-18 360 400)">{["#FFF8EC", "#F6E9CF", "#EBD7AE", "#DDC290"].map((c, i) => <rect key={i} x={300 + i * 22} y="250" width="20" height="62" rx="9" fill={c} stroke="#2B211D" strokeWidth="1.5" />)}<rect x="296" y="304" width="96" height="16" rx="5" fill="#8C98A3" /></g>],
+  barrier: ["grow", <g key="ba" fill="none" stroke="#5FB8D8" strokeWidth="11" strokeLinecap="round"><path d="M50 152q150-16 300 0" /><path d="M80 340q120 12 240 0" /></g>],
+  gel: ["", <g key="ge" className="glow"><path d="M54 156h292v82q0 18-22 18H76q-22 0-22-18z" fill="rgba(127,208,240,.38)" /><path d="M82 272h236v64H82z" fill="rgba(127,208,240,.38)" /></g>],
+  mock: ["", <g key="mk" fill="none" stroke="#F2D06B" strokeWidth="3" strokeDasharray="7 6"><path d="M58 248q142 30 284 0" /><path d="M144 150v112M200 150v116M256 150v112" /></g>],
+  bond: ["drop", <path key="bo" d="M216 236l38 2v6q0 12-26 12-10 0-14-6z" fill="#FFF6E2" stroke="#E8744F" strokeWidth="2.5" />],
+  cureFront: ["", <g key="cf"><path className="glow" d="M300 150L240 220 268 236z" fill="#7FD0F0" opacity=".45" /><rect x="292" y="104" width="100" height="26" rx="13" fill="#E9EEF2" stroke="#2B211D" strokeWidth="2" transform="rotate(48 300 130)" /></g>],
+  veneers: ["drop", <g key="ve" fill="#FFFDF9" stroke="#E8744F" strokeWidth="2.5"><path d="M147 154h50v94q0 14-25 14t-25-14z" /><path d="M203 154h50v94q0 14-25 14t-25-14z" /></g>],
+  bite: ["", <g key="bt" fill="#C9452E">{[[78, 236], [122, 238], [172, 252], [228, 252], [278, 238], [322, 236], [104, 270], [180, 268], [222, 268], [296, 270]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="7" ry="4" opacity=".85" />)}</g>],
+  trial: ["", <g key="tr" fill="rgba(232,116,79,.16)" stroke="#E8744F" strokeWidth="2" strokeDasharray="5 5"><path d="M54 154h292v84q0 22-26 22H80q-26 0-26-22z" /><path d="M84 268h232v70H84z" /></g>],
+  phase: ["", <g key="pa"><path d="M54 154h292v84q0 22-26 22H80q-26 0-26-22z" fill="none" stroke="#E8744F" strokeWidth="4" /><path className="glow" d="M54 132h292" stroke="#F2D06B" strokeWidth="4" strokeLinecap="round" /></g>],
   wire: ["", <g key="wi"><path d="M40 209q160 10 320 0" fill="none" stroke="#8C98A3" strokeWidth="3" /><path d="M70 296q130 8 260 0" fill="none" stroke="#8C98A3" strokeWidth="3" /></g>],
   aligner: ["", <path key="al" d="M50 146h300v100q0 22-28 22H78q-28 0-28-22z" fill="rgba(200,230,245,.35)" stroke="#BFE3F2" strokeWidth="3" />],
   retainer: ["", <path key="re" d="M84 318q116 10 232 0" fill="none" stroke="#C9D1D8" strokeWidth="3.5" strokeLinecap="round" />],
@@ -92,7 +103,7 @@ const LAYERS: Record<string, [string, ReactNode]> = {
 const BASE = ["bone", "body", "pulp", "gum"];
 
 /** Names in `show` that restyle the drawing instead of adding a layer. */
-const MODS = ["crooked", "braces", "yellow", "chipped", "gappy", "worn", "lifted"];
+const MODS = ["crooked", "braces", "yellow", "chipped", "gappy", "worn", "wornLo", "lifted"];
 
 export function SceneArt({ show, layers, step = 0, base: baseIn, viewBox = "0 0 400 500" }: {
   /** layers visible now */ show: string[];

@@ -1,0 +1,182 @@
+import type { Treatment } from "../types";
+
+const whitening: Treatment = {
+  slug: "teeth-whitening-pitampura",
+  title: "Teeth Whitening in Pitampura, Delhi",
+  description: "Professional teeth whitening at Ritual Dentistry, Pitampura: who it suits, in-clinic and home tray options, sensitivity, how long results last and why a dentist checks first. Explained by Dr. Smita Saraf.",
+  crumb: "Teeth whitening",
+  hero: {
+    lab: "Appearance · Pitampura, Delhi",
+    h1: ["Teeth whitening, after a ", "proper", " check."],
+    lead: "Whitening lightens the natural colour of your teeth with a carefully controlled gel. At Ritual Dentistry it starts with an examination, because whitening only works on healthy natural enamel, and stains, decay or old fillings change what is possible. You see your starting shade and a realistic goal before anything begins.",
+    img: "/img/operatory.webp",
+    alt: "Treatment room at Ritual Dentistry with a dental chair and overhead light",
+    book: "Hello Ritual Dentistry, I would like to ask about teeth whitening.",
+    disc: {
+      viewBox: "20 100 360 310",
+      base: ["archGum", "archTeeth"],
+      frames: [
+        { label: "Stained", color: "#C9A14A", show: ["yellow"] },
+        { label: "Whitening", color: "#5FB8D8", show: ["yellow", "barrier", "gel"] },
+        { label: "Brighter", color: "#E8744F", show: ["sparkle"] },
+      ],
+    },
+  },
+  facts: [
+    { dt: "Check first", dd: "Exam and shade" },
+    { dt: "Options", dd: "In clinic or home trays" },
+    { dt: "Common effect", dd: "Short-term sensitivity" },
+    { dt: "Results", dd: "Months to a few years" },
+  ],
+  signs: {
+    lab: "Is whitening right for you?",
+    h: ["Signs whitening may ", "help", "."],
+    lead: "Whitening suits some kinds of discolouration much better than others. Tap what sounds like you, and see what a check-up would look at.",
+    items: [
+      { icon: "stain", k: "Teeth have turned yellow over the years", b: "Teeth look more yellow than before", s: "Gradual, all over" },
+      { icon: "food", k: "Tea, coffee, paan or tobacco stains", b: "Tea, coffee, paan or tobacco", s: "Surface staining" },
+      { icon: "dark", k: "One tooth is darker than the rest", b: "One tooth is darker than others", s: "May need an X-ray first", dark: true },
+      { icon: "bigfill", k: "Visible front fillings or crowns", b: "Front fillings or crowns", s: "These do not whiten" },
+      { icon: "ice", k: "Teeth are already sensitive to cold", b: "Teeth are already sensitive", s: "Treat this first" },
+      { icon: "calendar", k: "A wedding or event coming up", b: "An event coming up", s: "Plan a few weeks ahead" },
+    ],
+    res: {
+      none: ["Tap what applies.", "Pick one or more. Nothing is sent until you press the WhatsApp button."],
+      few: ["A shade check is a good start.", "A short examination shows whether your teeth are healthy enough to whiten and what result is realistic."],
+      many: ["Worth a check before whitening.", "Fillings, sensitivity or a single dark tooth change the plan. Dr. Smita will explain the options that suit your teeth."],
+      urgent: ["Have the dark tooth checked first.", "A single tooth that has turned dark can mean the nerve inside has changed. An X-ray comes before any whitening."],
+    },
+    ask: "Hello Ritual Dentistry, I would like a whitening assessment.",
+  },
+  scenes: {
+    h: ["Five scenes, one ", "brighter", " smile."],
+    cap: "Simplified front view of the teeth. Your own shade goal is set at the first visit.",
+    base: ["archGum", "archTeeth"],
+    viewBox: "0 90 400 330",
+    steps: [
+      { h: ["Check the ", "health"], p: "Before any gel, Dr. Smita checks for decay, gum problems, worn enamel and old fillings, and takes photos of your starting smile.", show: ["yellow", "photo"] },
+      { h: ["Record the ", "shade"], p: "A shade guide records your starting colour, so the change can be measured rather than guessed. We agree a natural target that suits your face.", show: ["yellow", "shade"] },
+      { h: ["Protect the ", "gums"], p: "For in-clinic whitening a protective barrier is painted along the gum line, so the gel touches only the enamel.", show: ["yellow", "barrier"] },
+      { h: ["Apply the ", "gel"], p: "The whitening gel is applied in timed sessions and checked between each one. Home whitening uses the same idea in custom trays, at a lower strength over two to three weeks.", show: ["yellow", "barrier", "gel"] },
+      { h: ["Brighter, ", "naturally"], p: "The new shade is compared with the starting record. Teeth settle over a day or two, and any sensitivity usually fades within that time.", show: ["shade", "sparkle"] },
+    ],
+  },
+  rooms: {
+    h: ["Your whitening visit, room by ", "room", "."],
+    lead: "An example of an in-clinic whitening appointment, after the first check-up has confirmed your teeth are ready.",
+    items: [
+      { t: "11:00", room: "reception", b: "Reception", x: "A quick health update and any questions from last time." },
+      { t: "11:05", room: "operatory", b: "Treatment room", x: "Photos and your starting shade are recorded." },
+      { t: "11:15", room: "operatory", b: "Treatment room", x: "Gums protected, gel applied in timed sessions." },
+      { t: "12:15", room: "operatory", b: "Treatment room", x: "Shade compared and sensitivity checked." },
+      { t: "12:25", room: "consult", b: "Consultation room", x: "Aftercare advice and, if planned, home trays explained." },
+    ],
+  },
+  myths: {
+    h: ["What people ", "believe", " about whitening."],
+    items: [
+      { q: "\"Whitening damages enamel.\"", a: "Used correctly under a dentist's supervision, whitening gels lighten the colour inside the tooth without removing enamel. Problems come mostly from unsupervised or overused products." },
+      { q: "\"Whitening will make my fillings match.\"", a: "Fillings, crowns and veneers do not change colour. If they are on front teeth, they may need replacing afterwards to match the new shade." },
+      { q: "\"Whitening toothpaste does the same thing.\"", a: "Whitening toothpastes can remove some surface stain, but they do not change the natural colour of the tooth the way a whitening gel does." },
+      { q: "\"The whiter the better.\"", a: "Very bright results can look artificial against your skin and eyes. A natural, healthy shade is usually more flattering and easier to keep." },
+      { q: "\"Once whitened, always white.\"", a: "Teeth gradually pick up stain again from food, drink and tobacco. Results commonly last from several months to a few years, depending on habits." },
+    ],
+  },
+  how: {
+    h: ["Careful at every ", "step", "."],
+    lead: "How whitening is planned and supervised at Ritual Dentistry.",
+    diag: { img: "/img/operatory.webp", alt: "Treatment room where teeth are examined before whitening", lab: "Examination first", h: "Healthy teeth before bright teeth.", p: "Decay, gum disease and exposed roots are treated first, because whitening over them causes discomfort and uneven results." },
+    est: { lab: "Costs before commitment", h: "Every step, priced in writing.", rows: ["Examination and cleaning", "Shade record and photos", "In-clinic session or home trays", "Any fillings to re-match"], note: "Cost depends on the method you choose and whether any fillings need replacing to match." },
+    comfort: { lab: "Comfort, explained", h: "Sensitivity is planned for.", p: "Desensitising gel and spacing sessions help." },
+    pace: { lab: "Method", h: "In clinic, or at home.", opts: [["In clinic", "A stronger gel applied in the chair with the gums protected. Visible change in one longer visit, sometimes followed by home top-ups."], ["Home trays", "Custom-made trays and a lower-strength gel worn for a set time each day, usually over two to three weeks, with check-ins."]] },
+    tool: { lab: "Shade record", h: "Measured, not guessed." },
+    extra: { lab: "One dark tooth?", h: "Internal whitening may suit it.", p: "A tooth darkened after a knock or root canal can sometimes be whitened from the inside. An X-ray decides whether this is safe." },
+  },
+  compare: {
+    lab: "In clinic or at home?",
+    h: ["Two ways to ", "whiten", "."],
+    lead: "Both are supervised by the dentist and use approved gels. Hover or tap a side to compare.",
+    note: "A general comparison. Which method suits you depends on your teeth, your sensitivity and your timeline.",
+    a: { title: ["In-clinic ", "whitening", ""], icon: "t-white", rows: [["Time", "One longer visit"], ["Gel strength", "Higher, gums protected"], ["Control", "Dentist applies it"], ["Suits", "A quicker visible change"]] },
+    b: { title: ["Home ", "trays", ""], icon: "t-cos", rows: [["Time", "Two to three weeks"], ["Gel strength", "Lower, gentler"], ["Control", "You wear the trays"], ["Suits", "Gradual change, top-ups"]] },
+  },
+  after: {
+    h: ["After whitening, ", "step", " by step."],
+    lead: "Slide along to see what to expect, and when to call us.",
+    steps: [
+      ["First 48 hours", "Go easy on colour.", "Teeth absorb stain more easily for a day or two. Avoid tea, coffee, cola, turmeric-heavy curries, red sauces and tobacco where you can."],
+      ["First days", "Sensitivity fades.", "Some people feel short twinges with cold. A sensitivity toothpaste helps, and it usually settles within a few days."],
+      ["Two weeks", "The shade settles.", "Teeth can look slightly brighter straight after treatment while they are dehydrated. The true shade shows after a week or two."],
+      ["Every six months", "Clean and check.", "Regular cleaning removes new surface stain and keeps the result looking fresh."],
+      ["Long term", "Top up if needed.", "If you have home trays, short top-up sessions can refresh the shade. Ask before using any new product."],
+    ],
+    call: ["Sensitivity lasts more than a few days", "Gums look white, sore or blistered", "One tooth aches rather than twinges", "A filling or edge looks a different colour"],
+  },
+  guide: {
+    h: ["The full guide to ", "teeth whitening", "."],
+    intro: "A brighter smile is one of the most common reasons people visit a dentist for cosmetic care, and whitening is often the simplest way to get there. But whitening is a dental treatment, not a beauty product. It works well on healthy natural teeth, has limits that are worth knowing in advance, and gives the most natural result when a dentist plans it. This guide explains why teeth change colour, how whitening works, the choices available and how to keep your result.",
+    sections: [
+      { id: "why", h: "Why teeth change colour", body: [
+        "Tooth colour comes from two layers. The outer enamel is slightly translucent, and the dentine underneath is naturally yellower. As we age, enamel thins a little and dentine thickens, so most teeth look gradually darker and more yellow over the decades. This is normal and not a sign of poor care.",
+        "On top of that, the surface of the enamel picks up stain. In India, common causes include tea and coffee, paan, supari and tobacco, smoking, turmeric and other strongly coloured foods, and some mouthwashes. These are called extrinsic stains, and many of them lift away with a professional cleaning alone.",
+        "Other discolouration sits inside the tooth. A tooth that was knocked years ago may slowly turn grey. Certain antibiotics taken in childhood, high fluoride levels in drinking water during tooth development, and some developmental conditions can cause bands, spots or a general grey tone. These intrinsic stains respond less predictably to whitening.",
+      ] },
+      { id: "how", h: "How whitening works", body: [
+        "Professional whitening gels contain hydrogen peroxide, or carbamide peroxide, which releases hydrogen peroxide. The peroxide passes through the enamel and breaks down the coloured molecules in the dentine into smaller, less visible ones. The tooth structure stays in place; it is the colour that changes.",
+        "Because the gel works on natural tooth, it has no effect on fillings, crowns, veneers or dentures. It also tends to lighten yellow tones more readily than grey ones. That is why the examination and shade record at the start matter so much: they set an honest expectation.",
+        { note: "Whitening products should be supplied and supervised by a dentist. Strong gels bought online or applied by untrained providers can burn the gums and cause lasting sensitivity." },
+      ] },
+      { id: "who", h: "Who whitening suits, and who should wait", body: [
+        "Whitening generally suits adults with healthy teeth and gums who would like a lighter version of their natural shade. It is usually not advised for:",
+        { ul: ["Children and teenagers, whose teeth are still maturing", "Pregnant or breastfeeding women, as a precaution", "People with untreated decay, leaking fillings or gum disease", "Teeth with exposed roots or significant enamel wear, which can be very sensitive", "Anyone whose main concern is crowns or fillings on the front teeth, since these will not change"] },
+        "If one of these applies, it does not mean you cannot have a brighter smile. It means the order of treatment changes. Fillings may come first, gums may need treatment first, or another option such as bonding or veneers may suit better.",
+      ] },
+      { id: "options", h: "In-clinic and home whitening", body: [
+        { h: "In-clinic whitening" },
+        "The dentist protects your gums and lips, applies a stronger gel to the front surfaces of the teeth, and replaces it in timed sessions within one longer visit. Because the gel strength is higher, the gums must be shielded carefully. This option suits people who would like a visible change quickly, for example before an event.",
+        { h: "Home whitening with custom trays" },
+        "Scans or moulds are taken and thin trays are made to fit your teeth closely. You place a small amount of lower-strength gel in the trays and wear them for a set time each day, usually for two to three weeks. The close fit keeps gel on the teeth and off the gums. Change is gradual, sensitivity is often milder, and the trays can be kept for future top-ups.",
+        { h: "Combined approach" },
+        "Some people begin with an in-clinic session and continue with home trays. Your plan depends on your starting shade, your sensitivity and how quickly you would like to see change.",
+      ] },
+      { id: "sensitivity", h: "Sensitivity and side effects", body: [
+        "The most common effect of whitening is temporary sensitivity, felt as short, sharp twinges with cold air or drinks. It usually appears during treatment and fades within a few days of stopping. Some people also notice mild gum irritation if gel touches the gums.",
+        "Sensitivity is managed by treating existing problems first, using desensitising toothpaste for a couple of weeks before and during treatment, adjusting how long the gel is worn, and spacing sessions further apart. Tell us early if anything feels more than mildly uncomfortable.",
+      ] },
+      { id: "keep", h: "Keeping your result", body: [
+        "Whitened teeth slowly take up stain again. How fast depends largely on habits: frequent tea and coffee, paan, tobacco and smoking shorten results considerably. Many people find their shade stays pleasing for months to a few years.",
+        { ul: ["Rinse with water after tea, coffee or strongly coloured food", "Use a straw for cola and coloured drinks", "Brush twice a day with a fluoride toothpaste", "Keep up regular cleanings to lift surface stain", "Use home trays for short top-ups only as advised"] },
+      ] },
+      { id: "alternatives", h: "When whitening is not the answer", body: [
+        "If teeth are badly worn, chipped, heavily filled or very grey, whitening alone may not give the result you want. Composite bonding, veneers or crowns can change colour and shape together. Often whitening is done first so that any new restorations are matched to your brighter shade. Dr. Smita will explain where each option fits in a single plan.",
+      ] },
+    ],
+  },
+  faq: {
+    h: ["Whitening ", "questions", "."],
+    items: [
+      { q: "Is teeth whitening safe?", a: "When planned and supervised by a dentist on healthy teeth, whitening is considered safe. The common side effect is short-term sensitivity, which usually fades within days." },
+      { q: "How white will my teeth get?", a: "It depends on your starting shade and the kind of staining. Yellow tones usually lighten more than grey ones. We record your starting shade and agree a realistic goal first." },
+      { q: "Will whitening change my crowns or fillings?", a: "No. Whitening only lightens natural tooth. Visible front fillings or crowns may need replacing afterwards to match." },
+      { q: "How long does whitening last?", a: "Commonly from several months to a few years. Tea, coffee, paan, tobacco and smoking shorten it. Cleaning and occasional top-ups help." },
+      { q: "Does whitening hurt?", a: "Whitening itself is not painful, but teeth may feel sensitive to cold for a few days. Desensitising toothpaste and adjusting the schedule help." },
+      { q: "Can I whiten one dark tooth?", a: "Sometimes. A tooth that darkened after an injury or root canal may suit internal whitening. An X-ray first checks the tooth is healthy." },
+      { q: "Do I need a cleaning first?", a: "Often yes. A cleaning removes surface stain and tartar so the gel reaches the enamel evenly, and sometimes the cleaning alone makes a noticeable difference." },
+      { q: "Can I whiten while pregnant?", a: "Whitening is usually postponed during pregnancy and breastfeeding as a precaution. A gentle cleaning is fine." },
+    ],
+  },
+  related: [
+    { slug: "teeth-cleaning-pitampura", why: "Cleaning often comes first." },
+    { slug: "cosmetic-dentistry-pitampura", why: "Bonding or veneers for chips and shape." },
+    { slug: "smile-makeover-pitampura", why: "Whitening as part of a bigger plan." },
+    { slug: "general-dentistry-pitampura", why: "Fillings and sensitivity treated first." },
+    { slug: "dental-crowns-pitampura", why: "Matching crowns to a new shade." },
+  ],
+  cta: { lab: "Thinking about a brighter smile?", h: ["Book a ", "whitening", " assessment."], p: "Message us and mention any event date. The clinic will confirm a time for your examination and shade check." },
+  sources: [
+    { name: "NHS: Teeth whitening", url: "https://www.nhs.uk/tests-and-treatments/teeth-whitening/" },
+    { name: "Bupa: Teeth whitening FAQs", url: "https://www.bupa.co.uk/dental/dental-care/treatments/teeth-whitening/faqs" },
+    { name: "Patient.info: Is teeth whitening safe?", url: "https://patient.info/features/oral-dental-care/is-teeth-whitening-safe" },
+  ],
+};
+export default whitening;

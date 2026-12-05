@@ -979,9 +979,12 @@ nav.main{align-items:center}
 .crooked .l1{transform:rotate(-14deg)}.crooked .l2{transform:translateY(-8px) translateX(4px)}.crooked .l4{transform:rotate(12deg)}
 .scn .bk,.rc-disc .bk{opacity:0;transition:opacity .6s}
 .braces .bk{opacity:1}
-.yellow .tt path{filter:sepia(.55) saturate(1.6) brightness(.93)}
+.yellow .tt path{filter:sepia(.7) saturate(1.35) hue-rotate(-14deg) brightness(.94)}
 .gappy .u2{transform:translateX(-6px)}.gappy .u3{transform:translateX(6px)}
-.worn .row-up .tt{transform:scaleY(.82)}.worn .row-lo .tt{transform:scaleY(.86)}
+.worn .row-up .tt{transform:scaleY(.72)}.worn .row-lo .tt{transform:scaleY(.8)}
 .chipped .u3 path{clip-path:polygon(0 0,100% 0,100% 78%,70% 92%,55% 82%,0 100%)}
 .scn .lift{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
 .lifted .lift{transform:translate(30px,-150px) rotate(-14deg);opacity:.0;transition:transform 1.2s,opacity 1s .6s}
+
+.scn .tt path,.rc-disc .tt path{transition:filter 1s,clip-path 1s}
+.wornLo .row-lo .tt{transform:scaleY(.8)}
