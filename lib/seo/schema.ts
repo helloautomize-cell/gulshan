@@ -142,7 +142,6 @@ export function dentistNode(): Node {
     image: abs("/img/dr-smita.webp"),
     url: abs(site.doctor.slug),
     worksFor: ref(IDS.clinic),
-    medicalSpecialty: "Dentistry",
     identifier: { "@type": "PropertyValue", propertyID: `${site.doctor.council} Registration`, value: site.doctor.reg },
     hasCredential: credentials,
     knowsAbout: [
@@ -150,7 +149,6 @@ export function dentistNode(): Node {
       "root canal treatment", "dental crowns", "gum treatment", "children's dentistry",
       "teeth whitening", "cosmetic dentistry", "braces and clear aligners",
     ],
-    areaServed: AREA_SERVED,
     address,
     telephone: "+911147095030",
   };

@@ -112,6 +112,11 @@ for (const file of htmlFiles) {
     for (const node of nodesOf(doc)) {
       const types = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
       types.filter(Boolean).forEach((t) => pageTypes.add(t));
+      if (types.includes("Person")) {
+        for (const invalid of ["medicalSpecialty", "areaServed"]) {
+          if (invalid in node) errors.push(`${where}: schema.org does not allow ${invalid} on Person (${node["@id"] ?? "unidentified"})`);
+        }
+      }
       walkValue(node, (v, path) => {
         checkEmpty(v, path, where);
         if (v && typeof v === "object" && !Array.isArray(v) && typeof v["@id"] === "string") {
