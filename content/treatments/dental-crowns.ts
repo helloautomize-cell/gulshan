@@ -1,0 +1,180 @@
+import type { Treatment } from "../types";
+
+const crowns: Treatment = {
+  slug: "dental-crowns-pitampura",
+  title: "Dental Crowns in Pitampura, Delhi: Zirconia and Ceramic",
+  description: "Dental crowns at Ritual Dentistry, Pitampura: when a tooth needs one, zirconia, ceramic and metal-ceramic options, the two-visit process, care and lifespan, explained by Dr. Smita Saraf.",
+  crumb: "Dental crowns",
+  hero: {
+    lab: "Saving teeth · Pitampura, Delhi",
+    h1: ["A dental crown, to make a weak tooth ", "strong", " again."],
+    lead: "A crown is a custom cap that covers a broken, cracked, worn or root-treated tooth and restores its shape and strength. At Ritual Dentistry crowns are made in zirconia, all-ceramic or metal-ceramic, matched to your neighbouring teeth, and usually fitted over two visits.",
+    img: "/img/consult.webp",
+    alt: "Consultation room at Ritual Dentistry with a desk and a wall screen for X-rays",
+    book: "Hello Ritual Dentistry, I would like to ask about a dental crown.",
+    disc: {
+      viewBox: "90 40 220 260",
+      base: ["body"],
+      frames: [
+        { label: "Broken", color: "#B83A2A", show: ["broken"] },
+        { label: "Shaped", color: "#E8C799", show: ["stump"] },
+        { label: "Crowned", color: "#E8744F", show: ["crown"] },
+      ],
+    },
+  },
+  facts: [
+    { dt: "Visits", dd: "Usually 2" },
+    { dt: "Comfort", dd: "Local anaesthesia" },
+    { dt: "Lab time", dd: "About 5 to 7 days", confirm: true },
+    { dt: "Materials", dd: "Zirconia or ceramic" },
+  ],
+  signs: {
+    lab: "Does your tooth need a crown?",
+    h: ["When a filling is not ", "enough", "."],
+    lead: "A crown is one option among several. Tap what applies to your tooth, and you will see how soon to have it checked.",
+    items: [
+      { icon: "crack", k: "A cracked tooth", b: "A crack, or pain on biting", s: "Sharp twinge, then gone", urgent: true },
+      { icon: "chip", k: "A broken or chipped tooth", b: "A broken corner or cusp", s: "Sharp edge on your tongue" },
+      { icon: "rctdone", k: "A tooth that had a root canal", b: "A tooth that had a root canal", s: "Especially a back tooth", dark: true },
+      { icon: "bigfill", k: "A very large old filling", b: "A very large old filling", s: "More filling than tooth" },
+      { icon: "worn", k: "Teeth worn down flat", b: "Teeth worn short or flat", s: "From grinding or acid" },
+      { icon: "dark", k: "A badly discoloured tooth", b: "A badly discoloured tooth", s: "That whitening cannot fix" },
+    ],
+    res: {
+      none: ["Tap what applies to you.", "Pick one or more. Nothing is sent until you press the WhatsApp button."],
+      few: ["Worth a check soon.", "A crown may help, but a filling, an onlay or bonding can sometimes do the job. An exam tells you which."],
+      many: ["Please book a check soon.", "Several of these together often mean the tooth needs protecting before it splits."],
+      urgent: ["Please book a check this week.", "A cracked tooth can split further with chewing. Chew on the other side until it is seen."],
+    },
+    ask: "Hello Ritual Dentistry, I would like my tooth checked for a crown.",
+  },
+  scenes: {
+    h: ["Five scenes, one ", "stronger", " tooth."],
+    cap: "Simplified illustration of a back tooth. Every tooth is assessed first.",
+    steps: [
+      { h: ["Check the ", "damage"], p: "Dr. Smita looks at the tooth, your bite and an X-ray if needed. A crown is advised only when a filling would not hold. Healthy roots and gums come first.", show: ["broken", "mirror"] },
+      { h: ["Numb and ", "shape"], p: "After local anaesthesia, a thin even layer is removed from the outside of the tooth, so the crown can sit over it without feeling bulky.", show: ["stump", "drill"] },
+      { h: ["Scan or ", "mould"], p: "A precise digital scan or impression records the shaped tooth and its neighbours, and the shade is matched in daylight.", show: ["stump", "scan"] },
+      { h: ["A temporary ", "cap"], p: "A temporary crown protects the tooth while the lab makes yours. It is softer, so chew gently on that side for a few days.", show: ["stump", "tempCrown"] },
+      { h: ["Fit the ", "crown", " for good."], p: "The final crown is tried in, the fit and bite are checked, and it is cemented. You leave with your normal smile and bite.", show: ["stump", "crown", "sparkle"] },
+    ],
+  },
+  rooms: {
+    h: ["Two visits, room by ", "room", "."],
+    lead: "An example of the first crown appointment. The second, fitting visit is usually shorter.",
+    items: [
+      { t: "10:00", room: "reception", b: "Reception", x: "Settle in. Bring any old X-rays of the tooth." },
+      { t: "10:05", room: "consult", b: "Consultation room", x: "Options, materials and the written estimate." },
+      { t: "10:15", room: "xray", b: "X-ray room", x: "A quick X-ray checks the root and bone, if needed." },
+      { t: "10:25", room: "operatory", b: "Treatment room", x: "Numbing, shaping, scan and a temporary crown." },
+      { t: "11:20", room: "lounge", b: "The lounge", x: "Care tips for the temporary, and your fitting date." },
+    ],
+  },
+  myths: {
+    h: ["What people ", "believe", " about crowns."],
+    items: [
+      { q: "\"A crown means the tooth is dead.\"", a: "Many crowned teeth are alive and healthy inside. Crowns are also placed on teeth that are cracked, worn or heavily filled, not only after a root canal." },
+      { q: "\"Crowns look fake.\"", a: "Modern zirconia and ceramic crowns are shaded and shaped to match the teeth next to them. Most people cannot tell which tooth is crowned." },
+      { q: "\"Once crowned, it can never decay.\"", a: "The edge where the crown meets the tooth can still decay. Brushing, cleaning between teeth and check-ups matter just as much." },
+      { q: "\"A crown is always better than a filling.\"", a: "A crown removes more tooth than a filling. If a filling or onlay can do the job safely, that is usually the kinder option." },
+      { q: "\"Getting a crown hurts.\"", a: "The tooth is numbed while it is shaped. Afterwards it may feel tender for a day or two, much like after a large filling." },
+    ],
+  },
+  how: {
+    h: ["Careful at every ", "step", "."],
+    lead: "What a crown at Ritual Dentistry involves, from the first look to the final fit.",
+    diag: { img: "/img/xray.webp", alt: "Digital X-ray machine at the clinic", lab: "Roots first", h: "A crown is only as good as the root under it.", p: "An X-ray, when needed, checks the root, the bone and any old infection before a crown is planned." },
+    est: { lab: "Costs before commitment", h: "Material and cost, in writing.", rows: ["Consultation", "X-ray, if needed", "Crown material", "Temporary crown"], note: "Cost depends on the material, the tooth and any work needed underneath." },
+    comfort: { lab: "Comfort, explained", h: "Numb while shaping. A pause whenever you need.", p: "Raise a hand and we stop." },
+    pace: { lab: "Material", h: "Matched to the tooth.", opts: [["Back tooth", "Zirconia is very strong and resists heavy chewing, so it is often chosen for molars and for people who grind."], ["Front tooth", "All-ceramic crowns let light through like enamel, so they are often chosen where your smile shows."]] },
+    tool: { lab: "Fit", h: "Bite checked at every visit." },
+    extra: { lab: "Old crown troubling you?", h: "A second look at an older crown.", p: "A loose, chipped or dark-edged crown can often be replaced. We check the tooth underneath first." },
+  },
+  compare: {
+    lab: "Crown or filling?",
+    h: ["Two honest ", "options", "."],
+    lead: "A crown is not always the answer. Dr. Smita explains which suits your tooth, and why. Hover or tap a side to compare.",
+    note: "A general comparison. The right choice depends on how much healthy tooth is left.",
+    a: { title: ["A ", "full", " crown"], icon: "t-crown", rows: [["Covers", "The whole tooth"], ["Usual visits", "2"], ["Suits", "Much of the tooth is lost"], ["Tooth removed", "A thin outer layer"]] },
+    b: { title: ["A large ", "filling", " or onlay"], icon: "t-gen", rows: [["Covers", "Only the damaged part"], ["Usual visits", "1 to 2"], ["Suits", "Strong walls remain"], ["Tooth removed", "Less"]] },
+  },
+  after: {
+    h: ["Living with your ", "crown", "."],
+    lead: "Slide along to see what to expect, and when to call us.",
+    steps: [
+      ["Right after", "Wait for the numbness to wear off.", "Avoid hot drinks and chewing until feeling returns, so you do not bite your cheek or lip."],
+      ["With the temporary", "Chew gently on that side.", "Avoid sticky and very hard food. When flossing, slide the floss out sideways instead of pulling it up."],
+      ["Fitting day", "It may feel new for a day or two.", "Mild sensitivity to cold is common and settles. If the bite feels high, call us so it can be adjusted."],
+      ["Every day", "Brush and clean between teeth.", "Pay attention to the line where the crown meets the gum. That edge is where decay can start."],
+      ["Every 6 months", "Check-ups keep it lasting.", "We check the edges, the gum and your bite. A night guard may be advised if you grind."],
+    ],
+    call: ["The temporary crown comes off", "Your bite feels high after fitting", "Pain on biting lasts more than a few days", "The crown feels loose or chips"],
+  },
+  guide: {
+    h: ["The full guide to ", "dental crowns", "."],
+    intro: "A crown can turn a tooth you were afraid to chew on into one you forget about. It is also a commitment, because shaping a tooth for a crown cannot be undone. This guide explains when a crown makes sense, the materials, the process and how to make it last, so you can decide with confidence.",
+    sections: [
+      { id: "what", h: "What a crown is", body: [
+        "A crown, often called a cap, is a hollow, tooth-shaped cover that fits over the whole visible part of a tooth down to the gum line. It is made to measure, cemented in place and is not removed for cleaning. Once fitted it takes the chewing forces in place of the weakened tooth underneath and holds the remaining tooth together.",
+        "Crowns are also used on top of dental implants and as the anchors of a bridge, which replaces a missing tooth by attaching to the teeth on either side. The principles of fit, bite and care are the same.",
+      ] },
+      { id: "when", h: "When a crown is the right choice", body: [
+        "A crown is usually advised when so much of a tooth is missing or weakened that a filling would not stay strong. Common reasons include:",
+        { ul: ["A back tooth after root canal treatment", "A cracked tooth, or one that hurts sharply on biting", "A broken cusp or a tooth that has split", "A large old filling with little natural tooth left", "Teeth worn short by grinding or acid erosion", "A badly discoloured or misshapen tooth where other options will not work"] },
+        "Smaller damage can often be repaired with a filling, a bonded restoration or an onlay, which covers only part of the biting surface. Dr. Smita will tell you if a more conservative option is safe for your tooth.",
+      ] },
+      { id: "materials", h: "Crown materials compared", body: [
+        "Three main types are offered at the clinic, and each balances strength and appearance differently.",
+        { h: "Zirconia" },
+        "A very strong, tooth-coloured ceramic. It suits back teeth and people who grind, and it can be made thinner than some other materials, which saves tooth structure.",
+        { h: "All-ceramic" },
+        "These let light pass through in a way that is closest to natural enamel, so they are often chosen for front teeth where appearance matters most.",
+        { h: "Metal-ceramic" },
+        "A metal inner layer with porcelain on the outside. Long used and dependable, though a thin dark line can sometimes show at the gum over time.",
+        { note: "Before choosing a material, tell us if you grind your teeth or clench at night. It changes which material, and which protection, is wise." },
+      ] },
+      { id: "process", h: "What happens over the two visits", body: [
+        "At the first visit the tooth is numbed and any decay or old filling is removed. If too little tooth is left to hold a crown, a core build-up is placed first. The tooth is then shaped by removing a thin, even layer, and a digital scan or impression is taken along with the shade. A temporary crown is cemented while the lab makes yours.",
+        "At the second visit, about a week later, the temporary is removed and the new crown is tried in. Dr. Smita checks the fit at the edges, the contact with the neighbouring teeth, the colour and your bite before cementing it. Small adjustments are normal at this stage.",
+      ] },
+      { id: "feel", h: "How it feels afterwards", body: [
+        "Some cold sensitivity or tenderness for a few days is common, especially if the tooth is alive inside. A crown should feel like part of your bite within a week or so. If one tooth hits first when you close, or chewing feels uneven, the bite needs a small adjustment, which takes a few minutes.",
+        "Occasionally a tooth that was already deeply damaged can become inflamed under a crown and need root canal treatment later. This is one reason the tooth is assessed carefully before a crown is placed.",
+      ] },
+      { id: "lifespan", h: "How long crowns last", body: [
+        "With good care, many crowns last ten to fifteen years, and often longer. How long yours lasts depends on the material, the health of the tooth underneath, your bite and habits such as grinding, chewing ice or opening packets with your teeth.",
+        "Crowns do not decay, but the tooth at the edge of the crown can. Brushing twice a day with fluoride toothpaste, cleaning between your teeth with floss or interdental brushes, and regular check-ups protect that edge.",
+      ] },
+      { id: "risks", h: "Risks and things to consider", body: [
+        "Shaping a tooth for a crown is permanent, so the tooth will always need a crown from then on. Other possible problems include short-term sensitivity, a crown coming loose, chipping of porcelain, and gum irritation if cleaning around the edge is difficult. These are uncommon and usually fixable, and they are discussed before treatment starts.",
+      ] },
+    ],
+  },
+  faq: {
+    h: ["Crown ", "questions", "."],
+    items: [
+      { q: "Does getting a crown hurt?", a: "The tooth is numbed while it is shaped, so treatment should feel comfortable. It may be tender or sensitive for a few days afterwards." },
+      { q: "How long does a crown take?", a: "Usually two visits about a week apart: one to shape the tooth and take a scan or mould, and one to fit the final crown." },
+      { q: "Which crown material is right for me?", a: "Zirconia is often chosen for back teeth and for people who grind, all-ceramic for front teeth. Dr. Smita explains the trade-offs for your tooth and bite." },
+      { q: "How much does a crown cost in Pitampura?", a: "It depends on the material and any work needed first, such as a core build-up or root canal treatment. You get a written estimate before you agree to anything." },
+      { q: "Can a crowned tooth still get a cavity?", a: "Yes, at the edge where the crown meets the tooth. Good brushing, cleaning between teeth and check-ups help prevent it." },
+      { q: "What if my temporary crown comes off?", a: "Keep it safe and call us. It can usually be re-cemented quickly. Avoid chewing on the bare tooth in the meantime." },
+      { q: "Will the crown match my other teeth?", a: "The shade is matched to your neighbouring teeth. If you plan to whiten your teeth, do it before the crown is made, because crowns do not change colour." },
+      { q: "Do I need a crown after every root canal?", a: "Back teeth usually do, because they take heavy chewing forces. Front teeth with enough healthy structure can sometimes be restored with a filling." },
+    ],
+  },
+  related: [
+    { slug: "root-canal-treatment-pitampura", why: "Often comes before a crown." },
+    { slug: "dental-implants-pitampura", why: "When a tooth is too broken to keep." },
+    { slug: "full-mouth-rehabilitation-pitampura", why: "When many teeth are worn or broken." },
+    { slug: "cosmetic-dentistry-pitampura", why: "Veneers and bonding for front teeth." },
+    { slug: "general-dentistry-pitampura", why: "Check-ups that protect crown edges." },
+  ],
+  cta: { lab: "A tooth you avoid chewing on?", h: ["Find out if a crown will ", "help", "."], p: "Message us about the tooth and what happened. The clinic will confirm a time for a check." },
+  sources: [
+    { name: "Cleveland Clinic: Dental crowns", url: "https://my.clevelandclinic.org/health/procedures/10923-dental-crowns" },
+    { name: "MedlinePlus: Dental crowns", url: "https://medlineplus.gov/ency/article/007631.htm" },
+    { name: "Healthdirect Australia: Dental crown procedure", url: "https://healthdirect.gov.au/amp/article/dental-crown-procedure" },
+  ],
+};
+export default crowns;

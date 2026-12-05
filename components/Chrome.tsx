@@ -2,14 +2,7 @@
 import Link from "next/link";
 import { site, wa, BOOK_TEXT } from "@/lib/site-config";
 import { TREATMENTS, href } from "@/lib/treatments";
-
-const NAV = [
-  ["Treatments", "/treatments/"],
-  ["Dr. Smita", site.doctor.slug],
-  ["Your visit", "/plan-your-visit/"],
-  ["Guides", "/blog/"],
-  ["Contact", "/book/"],
-] as const;
+import NavMenu from "./NavMenu";
 
 export function Util() {
   return (
@@ -26,7 +19,7 @@ export function Header() {
   return (
     <header className="top g" id="hdr"><div className="w">
       <Link className="logo" href="/" aria-label="Ritual Dentistry home"><img src="/img/logo.png" alt="Ritual Dentistry" width="600" height="268" /></Link>
-      <nav className="main" aria-label="Main">{NAV.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</nav>
+      <NavMenu />
       <a className="btn p" href={wa(BOOK_TEXT)} target="_blank" rel="noopener">Book a visit<span className="ic"><svg className="i"><use href="#i-ar" /></svg></span></a>
     </div></header>
   );
