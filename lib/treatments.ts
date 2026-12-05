@@ -1,0 +1,23 @@
+/** The 13 treatments: shared by the home accordion, the finder, navigation, the hub and related links. */
+export type TItem = {
+  slug: string; group: string; name: string; icon: string; line: string;
+  often: string[]; path: [string, string, string];
+};
+export const GROUPS = ["Everyday care", "Saving teeth", "Replacing teeth", "Straighter teeth", "Children", "Appearance"] as const;
+export const TREATMENTS: TItem[] = [
+  { slug: "general-dentistry-pitampura", group: "Everyday care", name: "General dentistry", icon: "t-gen", line: "Check-ups, fillings and advice for the whole family, at a pace that lets you ask questions.", often: ["Check-ups", "Fillings", "Sensitivity", "Bad breath"], path: ["Talk and exam", "Cleaning or filling", "Six-month recall"] },
+  { slug: "teeth-cleaning-pitampura", group: "Everyday care", name: "Teeth cleaning", icon: "t-clean", line: "Scaling and polishing that removes hardened tartar and stains brushing cannot reach.", often: ["Tartar", "Stains", "Bleeding gums"], path: ["Gum check", "Scale and polish", "Home care tips"] },
+  { slug: "gum-disease-treatment-pitampura", group: "Everyday care", name: "Gum treatment", icon: "t-gum", line: "Care for gums that bleed, swell or pull back, from deep cleaning to minor gum procedures.", often: ["Bleeding gums", "Receding gums", "Loose teeth"], path: ["Gum charting", "Deep cleaning", "Review in weeks"] },
+  { slug: "root-canal-treatment-pitampura", group: "Saving teeth", name: "Root canal treatment", icon: "t-rct", line: "Cleans the inside of a painful or infected tooth so it can be kept instead of removed.", often: ["Night pain", "Abscess", "Deep decay"], path: ["X-ray and numbing", "Clean and seal", "Crown to protect"] },
+  { slug: "dental-crowns-pitampura", group: "Saving teeth", name: "Dental crowns", icon: "t-crown", line: "A cap that covers a weak, broken or root-treated tooth and restores its shape.", often: ["Broken tooth", "After root canal", "Worn teeth"], path: ["Shape the tooth", "Scan or mould", "Fit the crown"] },
+  { slug: "dental-implants-pitampura", group: "Replacing teeth", name: "Dental implants", icon: "t-imp", line: "A titanium root placed in the jaw, topped with a crown, to replace a missing tooth.", often: ["One missing tooth", "Several missing", "Loose dentures"], path: ["Scan and plan", "Implant placed", "Crown after healing"] },
+  { slug: "full-mouth-rehabilitation-pitampura", group: "Replacing teeth", name: "Full mouth rehabilitation", icon: "t-full", line: "Rebuilding many worn, broken or missing teeth as one planned sequence. Dr. Smita's special focus.", often: ["Worn teeth", "Many missing", "Bite problems"], path: ["Full records", "Staged plan", "Treatment in phases"] },
+  { slug: "oral-surgery-pitampura", group: "Replacing teeth", name: "Oral surgery", icon: "t-surg", line: "Wisdom teeth and other extractions done carefully, with clear aftercare.", often: ["Wisdom teeth", "Extractions", "Minor surgery"], path: ["X-ray and plan", "Procedure", "Aftercare call"] },
+  { slug: "braces-pitampura", group: "Straighter teeth", name: "Braces and aligners", icon: "t-brace", line: "Metal, ceramic or clear aligners to move teeth into a healthier, more even bite.", often: ["Crowding", "Gaps", "Bite issues"], path: ["Records and plan", "Braces or aligners", "Retainers"] },
+  { slug: "kids-dentistry-pitampura", group: "Children", name: "Kids dentistry", icon: "t-kid", line: "Gentle first visits, check-ups and fillings for children, with a parent in the room.", often: ["First check-up", "Milk teeth decay", "Habits"], path: ["Meet the chair", "Gentle check", "Home care chart"] },
+  { slug: "teeth-whitening-pitampura", group: "Appearance", name: "Teeth whitening", icon: "t-white", line: "Professional whitening under a dentist's care, after checking that it suits your teeth.", often: ["Stains", "Dull teeth"], path: ["Shade check", "Whitening", "Care advice"] },
+  { slug: "cosmetic-dentistry-pitampura", group: "Appearance", name: "Cosmetic dentistry", icon: "t-cos", line: "Bonding, veneers and reshaping to change the shape, size or colour of teeth.", often: ["Chipped teeth", "Gaps", "Uneven edges"], path: ["Smile photos", "Mock-up", "Bonding or veneers"] },
+  { slug: "smile-makeover-pitampura", group: "Appearance", name: "Smile makeover", icon: "t-smile", line: "A combined plan for the look of your smile, previewed before any tooth is touched.", often: ["Several concerns", "Special occasion"], path: ["Smile design", "Preview", "Staged treatment"] },
+];
+export const href = (slug: string) => `/${slug}/`;
+export const bySlug = (slug: string) => TREATMENTS.find((t) => t.slug === slug);

@@ -1,0 +1,21 @@
+/* eslint-disable @next/next/no-img-element */
+import Cf from "@/components/Cf";
+
+export default function Clinic() {
+  return (
+<section className="band g" id="clinic">
+<div className="w">
+<div className="sec-head rv"><div><span className="lab">The clinic</span><h2>A real clinic, not a <em>stock photo</em>.</h2></div><p className="lead">Second floor, Maharana Pratap Enclave. A quiet waiting lounge, a consultation room for talking first, and treatment rooms set apart.</p></div>
+<div className="gal">
+<figure className="g1 rv"><div className="ph"><img src="/img/exterior.webp" alt="Ritual Dentistry building in Maharana Pratap Enclave, Pitampura, with the clinic sign on the second floor" loading="lazy"/></div><figcaption>The building, near Ram Mandir</figcaption></figure>
+<figure className="g2 rv"><div className="ph"><img src="/img/reception.webp" alt="Reception desk with the Ritual Dentistry logo wall and teal seating" loading="lazy"/></div><figcaption>Reception</figcaption></figure>
+<figure className="g3 rv"><div className="ph"><img src="/img/lounge.webp" alt="Patient lounge with teal sofa and coral wall lettering" loading="lazy"/></div><figcaption>The lounge</figcaption></figure>
+<figure className="g4 rv"><div className="ph"><img src="/img/xray.webp" alt="Digital panoramic X-ray machine in a white room" loading="lazy"/></div><figcaption>X-ray room</figcaption></figure>
+<figure className="g5 rv"><div className="ph"><img src="/img/operatory.webp" alt="Treatment room with a dental chair behind glass partitions" loading="lazy"/></div><figcaption>Treatment room</figcaption></figure>
+<figure className="g6 rv"><div className="ph"><div className="ph-img"><div><svg className="i"><use href="#i-cam"/></svg>Photo needed: Dr. Smita with a patient in the chair, face turned away. New shoot or AI with her approval.</div></div></div><figcaption>At work</figcaption></figure>
+</div>
+<p className="realnote"><svg className="i" style={{color:'var(--accent)'}}><use href="#i-cam"/></svg>Every photo on this page was taken at the clinic. <Cf>CONFIRM photos are unedited or note AI enhancement</Cf></p>
+</div>
+</section>
+  );
+}
