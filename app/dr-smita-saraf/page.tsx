@@ -51,9 +51,9 @@ export default function Page() {
       <Gallery lab="At the clinic" h={["Dr. Smita, ", "at work", "."]} items={[
         { img: "/img/treating.webp", alt: "Dr. Smita Saraf examining a patient with her assistant", cap: "Every examination, unhurried" },
         { img: "/img/cabin.webp", alt: "Dr. Smita's consultation cabin", cap: "Her consultation cabin" },
-        { ph: "Portrait of Dr. Smita with the clinic team", cap: "Coming soon" },
+        { img: "/img/team.webp", alt: "Dr. Smita Saraf with two members of her clinic team", cap: "Dr. Smita and the clinic team" },
         { img: "/img/lounge-certs.webp", alt: "Lounge with framed certificates on the wall", cap: "Certificates in the lounge" },
-        { ph: "Dr. Smita explaining an X-ray on screen", cap: "Coming soon" },
+        { img: "/img/dr-xray-desk.webp", alt: "Dr. Smita at her desk with a panoramic X-ray on the screen", cap: "X-rays explained on screen" },
       ]} />
 
       <section className="band alt g" id="rooms">

@@ -97,8 +97,8 @@ export default function TreatmentPage({ t }: { t: Treatment }) {
         { img: "/img/treating.webp", alt: "Dr. Smita Saraf examining a patient with her assistant", cap: "Dr. Smita at the chair" },
         { img: "/img/cabin.webp", alt: "Dr. Smita's consultation cabin with a desk and screen", cap: "Where plans are explained" },
         { ph: `${item.name} at Ritual Dentistry`, cap: "Coming soon" },
-        { img: "/img/operatory.webp", alt: "Treatment chair with an X-ray screen overhead", cap: "Treatment room" },
-        { img: "/img/xray.webp", alt: "Digital panoramic X-ray machine", cap: "Digital X-ray" },
+        { img: "/img/opd.webp", alt: "Treatment room with a coral dental chair behind glass partitions", cap: "Treatment room" },
+        { img: "/img/opg.webp", alt: "Digital panoramic X-ray machine", cap: "Digital X-ray" },
       ]} />
 
       <section className="band g" id="compare">

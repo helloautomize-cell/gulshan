@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Cf from "@/components/Cf";
+import Tour from "@/components/page/Tour";
 
 export default function Clinic() {
   return (
@@ -14,6 +15,7 @@ export default function Clinic() {
 <figure className="g5 rv"><div className="ph"><img src="/img/operatory.webp" alt="Treatment room with a dental chair behind glass partitions" loading="lazy"/></div><figcaption>Treatment room</figcaption></figure>
 <figure className="g6 rv"><div className="ph"><img src="/img/treating.webp" alt="Dr. Smita Saraf examining a patient with her assistant" loading="lazy"/></div><figcaption>Dr. Smita at work</figcaption></figure>
 </div>
+<Tour cap="A short silent walk through the treatment rooms and X-ray room" />
 <p className="realnote"><svg className="i" style={{color:'var(--accent)'}}><use href="#i-cam"/></svg>Every photo on this page was taken at the clinic. <Cf>CONFIRM photos are unedited or note AI enhancement</Cf></p>
 </div>
 </section>

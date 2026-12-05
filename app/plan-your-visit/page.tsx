@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site-config";
 import Cf from "@/components/Cf";
 import PageFx from "@/components/PageFx";
+import Tour from "@/components/page/Tour";
 import Visit from "@/components/home/Visit";
 import { Rooms, Aftercare } from "@/components/treatment/Interactive";
 import { Gallery, Crumbs, Head, PHero, Guide, Faq, Cta, Tick, ld } from "@/components/page/Kit";
@@ -46,6 +47,7 @@ export default function Page() {
             { t: "04", room: "consult", b: "Consultation room", x: "Where you talk with Dr. Smita and see your X-rays on screen." },
             { t: "05", room: "operatory", b: "Treatment room", x: "Examinations and treatment, with a clear view of the screen." },
           ]} />
+          <Tour cap="Fifteen seconds inside: the two treatment rooms and the X-ray room" />
         </div>
       </section>
 
