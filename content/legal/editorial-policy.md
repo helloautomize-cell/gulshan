@@ -22,7 +22,7 @@ Patients and families often have the same questions before and after a visit. Ou
 ## 2. How we write
 
 - In plain English, at a level most adults can read easily.
-- Facts only. No superlative claims, no promised results, and no patient testimonials.
+- Facts only. No superlative claims, and no promised results. Patient videos appear only with written consent, in the patient's own words, and are never rewritten or presented as a typical result.
 - Clear about risks and about other options, including choosing not to have treatment.
 - Clear about when to seek urgent care.
 

@@ -7,6 +7,8 @@ import Why from "@/components/home/Why";
 import Treatments from "@/components/home/Treatments";
 import Clinic from "@/components/home/Clinic";
 import Doctor from "@/components/home/Doctor";
+import Stories from "@/components/home/Stories";
+import { STORIES } from "@/content/stories";
 import Steps from "@/components/home/Steps";
 import Library from "@/components/home/Library";
 import Faq, { HOME_FAQS } from "@/components/home/Faq";
@@ -25,13 +27,25 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
+const videoNode = (s: (typeof STORIES)[number]) => ({
+  "@type": "VideoObject",
+  "@id": abs(`/#${s.id}`),
+  name: s.name ? `${s.name} on their visit to Ritual Dentistry` : "A patient on their visit to Ritual Dentistry",
+  description: "A patient of Dr. Smita Saraf talks about their own experience at Ritual Dentistry, Pitampura, Delhi.",
+  thumbnailUrl: abs(s.poster),
+  contentUrl: abs(s.video),
+  uploadDate: s.recorded,
+  duration: s.isoDuration,
+  inLanguage: "hi-IN",
+});
+
 const HOME_DESC = "Family and restorative dental clinic in Pitampura, Delhi, led by Dr. Smita Saraf. Careful examinations, clear options and written treatment plans.";
 
 export default function Home() {
   return (
     <main id="top">
-      <JsonLd graph={graph(webpageNode({ url: abs("/"), name: "Dentist in Pitampura, Delhi", description: HOME_DESC }), faqNode(abs("/"), HOME_FAQS))} />
-      <Hero /><Story /><Inside /><Finder /><Why /><Treatments /><Clinic /><Doctor />
+      <JsonLd graph={graph(webpageNode({ url: abs("/"), name: "Dentist in Pitampura, Delhi", description: HOME_DESC }), faqNode(abs("/"), HOME_FAQS), ...STORIES.filter((s) => s.consentOnFile).map(videoNode))} />
+      <Hero /><Story /><Inside /><Finder /><Why /><Treatments /><Clinic /><Doctor /><Stories />
       <Numbers lab="Ritual Dentistry in numbers" h={["Fifteen years of ", "steady", " hands."]} items={[
         { n: 15, suf: "yrs", k: "Experience", p: "Dr. Smita has been practising dentistry since 2011." },
         { n: 13, k: "Treatments", p: "From check-ups to full mouth rehabilitation, under one roof." },
