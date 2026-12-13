@@ -51,6 +51,7 @@ export function Footer() {
             <li><Link href={site.doctor.slug}>About Dr. Smita</Link></li>
             <li><Link href="/plan-your-visit/">Plan your visit</Link></li>
             <li><Link href="/visiting-from-outside-delhi/">Coming from outside Delhi</Link></li>
+            <li><Link href="/answers/">Answer pages</Link></li>
             <li><Link href="/blog/">Guides</Link></li>
             <li><Link href="/book/">Book or contact</Link></li>
             <li><a href={site.maps.link} target="_blank" rel="noopener">See us on Google Maps</a></li>

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { GROUPS, TREATMENTS, href } from "@/lib/treatments";
 import { site, wa, BOOK_TEXT } from "@/lib/site-config";
 
-const NAV = [["Dr. Smita", site.doctor.slug], ["Your visit", "/plan-your-visit/"], ["Guides", "/blog/"], ["Contact", "/book/"]] as const;
+const NAV = [["Dr. Smita", site.doctor.slug], ["Your visit", "/plan-your-visit/"], ["Answer Pages", "/answers/"], ["Guides", "/blog/"], ["Contact", "/book/"]] as const;
 export const TONES = ["#FCE3D8", "#F6EAE2", "#E9F0EA", "#EAF0F4", "#FFF1D6", "#F3E6F0"];
 
 function TIcon({ id, tone }: { id: string; tone: string }) {
