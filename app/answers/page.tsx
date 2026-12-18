@@ -60,7 +60,7 @@ export default function Page() {
 
       <section className="band g" id="answers">
         <div className="w">
-          <Head lab="All answer pages" h={["Pick the question that ", "sounds like yours", "."]} lead="Five of the questions patients ask most often, each with its own page. More are added as they are reviewed." />
+          <Head lab="All answer pages" h={["Pick the question that ", "sounds like yours", "."]} lead="The questions patients ask most often, each with its own page. More are added as they are reviewed." />
           <ul className="an-hub">
             {ANSWERS.map((a, k) => (
               <li key={a.slug} className="an-card">

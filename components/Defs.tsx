@@ -38,6 +38,11 @@ export default function Defs() {
 <symbol id="t-cos" viewBox="0 0 48 48"><path d="M8 20c6 8 26 8 32 0"/><path d="M8 20c6 14 26 14 32 0"/><path d="M14 23v4M19 24v5M24 24v5M29 24v5M34 23v4"/><path d="M40 6l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/></symbol>
 <symbol id="t-smile" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 27c4 6 14 6 18 0"/><path d="M17 27.5h14"/><circle cx="18" cy="19" r="1.4"/><circle cx="30" cy="19" r="1.4"/></symbol>
 <symbol id="t-full" viewBox="0 0 48 48"><path d="M6 22c4-10 32-10 36 0"/><path d="M10 20v6M16 16v8M22 15v8M28 15v8M34 16v8M40 20v6"/><path d="M6 28c4 10 32 10 36 0"/></symbol>
+<symbol id="a-worn" viewBox="0 0 48 48"><path d="M14 12c4-2 7-1 10 1 3-2 6-3 10-1 5 3 4 11 2 17-1 4-2 9-3 12-1 3-4 3-4-1l-1-7c0-2-3-2-3 0l-1 7c0 4-3 4-4 1-1-3-2-8-3-12-2-6-5-14-3-17z"/><path d="M15 15l4 3 5-3 5 3 4-3"/><path d="M38 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></symbol>
+<symbol id="a-bridge" viewBox="0 0 48 48"><path d="M8 20h32"/><path d="M10 20v8c0 6 2 10 5 10s5-4 5-10v-8M21 20v8c0 6 2 10 5 10s5-4 5-10v-8M32 20v8c0 6 2 10 5 10s5-4 5-10v-8"/><path d="M10 20c1-5 4-7 8-4M21 20c1-5 4-7 8-4M31 20c1-5 4-7 8-4"/></symbol>
+<symbol id="a-bite" viewBox="0 0 48 48"><path d="M7 15c5-7 29-7 34 0"/><path d="M12 13v7M19 11v8M26 11v8M33 13v7"/><path d="M7 33c5 7 29 7 34 0"/><path d="M15 35v-7M22 37v-8M29 37v-8M36 35v-7"/><path d="M22 24h4"/></symbol>
+<symbol id="a-jaw" viewBox="0 0 48 48"><circle cx="9" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><path d="M9 14c2 10 5 22 15 22s13-12 15-22"/><path d="M14 30c2 3 5 5 10 5s8-2 10-5"/><path d="M4 5l3 3M44 5l-3 3"/></symbol>
+<symbol id="a-travel" viewBox="0 0 48 48"><path d="M7 27l34-14-11 20-7-7-6 8-1-7z"/><path d="M23 26l10-13"/></symbol>
 <symbol id="s-msg" viewBox="0 0 48 48"><path d="M8 38l3-8a16 16 0 1 1 6 6z"/><path d="M18 22h14M18 28h9"/></symbol>
 <symbol id="s-cal" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M18 29l4 4 8-8"/></symbol>
 <symbol id="s-chair" viewBox="0 0 48 48"><path d="M10 10c0 12 4 18 14 18h12"/><path d="M14 28v10M32 28v10M8 38h32"/><path d="M36 20l4-8"/><circle cx="12" cy="7" r="3"/></symbol>

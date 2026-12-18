@@ -4,16 +4,21 @@ import implants from "./dental-implants-am-i-suitable";
 import rootCanal from "./do-i-need-a-root-canal";
 import smile from "./natural-looking-smile-makeover";
 import braces from "./can-adults-get-braces-or-aligners";
+import worn from "./worn-down-teeth-restoration";
+import failing from "./failing-crowns-bridges";
+import bite from "./uneven-bite-difficulty-chewing";
+import jaw from "./jaw-clicking-tmj-pain";
+import travel from "./dental-treatment-in-delhi-from-abroad";
 
 /** Published answer pages, in the order they appear on /answers/. Add new pages here. */
-export const ANSWERS: Answer[] = [fullMouth, implants, rootCanal, smile, braces];
+export const ANSWERS: Answer[] = [fullMouth, implants, rootCanal, smile, braces, worn, failing, bite, jaw, travel];
 export const answer = (slug: string) => ANSWERS.find((a) => a.slug === slug);
 
 /**
  * Links inside answer copy use their final addresses. Links to answer pages that are not published yet
  * resolve to null and render as plain text; they switch on as soon as the page is added to ANSWERS.
  */
-const ALIAS: Record<string, string> = { "/#full-mouth-rehab": "/full-mouth-rehabilitation-pitampura/", "/#contact": "/book/" };
+const ALIAS: Record<string, string> = { "/#full-mouth-rehab": "/full-mouth-rehabilitation-pitampura/", "/#dental-tourism": "/visiting-from-outside-delhi/", "/#contact": "/book/" };
 export function resolveHref(href: string): string | null {
   if (ALIAS[href]) return ALIAS[href];
   if (href.startsWith("/answers/")) {
