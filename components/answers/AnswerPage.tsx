@@ -68,7 +68,7 @@ export default function AnswerPage({ a }: { a: Answer }) {
               <span className="an-av" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#t-gen" /></svg></span>
               <div>
                 <b>Written and reviewed by <Link href={site.doctor.slug}>{site.doctor.name}</Link></b>
-                <span>{site.doctor.degrees} · {site.doctor.council}, Reg. No. {site.doctor.reg}</span>
+                <span>B.D.S., Senior Dental Surgeon · {site.doctor.council}, Reg. No. {site.doctor.reg} · {site.doctor.years} years of practice</span>
                 <span>Published <time dateTime={a.published}>{fmt(a.published)}</time> · Medically reviewed <time dateTime={reviewed}>{fmt(reviewed)}</time> · {mins} min read</span>
               </div>
             </div>

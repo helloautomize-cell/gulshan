@@ -101,7 +101,7 @@ const answer: Answer = {
             "Removal of the old work and assessment of each tooth.",
             "Root canal or gum treatment where needed.",
             "Temporary crowns, worn for one to several weeks.",
-            "Final crowns in zirconia (layered or solid, chosen for the case) or porcelain, fitted and the bite balanced."
+            "Final crowns in zirconia (layered or solid), lithium disilicate or porcelain, chosen for the case, fitted and the bite balanced."
           ]
         },
         {
@@ -147,7 +147,7 @@ const answer: Answer = {
     },
     {
       q: "Will new crowns look different from my old ones?",
-      a: "Usually they look more natural. Zirconia and all-ceramic crowns do not show a dark metal line at the gum and can be shaded closely to your other teeth. When several crowns are replaced together, their shape and colour are designed as one smile instead of being matched piece by piece."
+      a: "Usually they look more natural. Zirconia, lithium disilicate and other all-ceramic crowns do not show a dark metal line at the gum and can be shaded closely to your other teeth. When several crowns are replaced together, their shape and colour are designed as one smile instead of being matched piece by piece."
     }
   ],
   consult: "If your old dental work is causing problems, an examination with X-rays shows exactly what needs attention and what can stay. Dr. Smita Saraf sees patients at Ritual Dentistry, Maharana Pratap Enclave, Pitampura, Delhi 110034. [Schedule a review of your existing crowns](/#contact), call +91 11 4709 5030 or WhatsApp +91 89895 05030.",

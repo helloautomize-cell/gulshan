@@ -91,7 +91,7 @@ const answer: Answer = {
           ol: [
             "Mild wear: remove the cause, use a fluoride toothpaste and a night guard, and monitor.",
             "Moderate wear: tooth-coloured composite bonding to rebuild edges and cover exposed dentine.",
-            "Advanced wear on back teeth: onlays or crowns in porcelain or zirconia.",
+            "Advanced wear on back teeth: onlays or crowns in porcelain, lithium disilicate or zirconia.",
             "Severe wear with lost bite height: trial teeth worn for several weeks to test a new bite, then final crowns on both jaws."
           ]
         },
