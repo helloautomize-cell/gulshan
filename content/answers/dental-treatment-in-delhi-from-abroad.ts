@@ -9,12 +9,12 @@ const answer: Answer = {
   icon: "a-travel",
   treatment: "full-mouth-rehabilitation-pitampura",
   published: "2026-12-12",
-  quick: "Yes. Patients from other cities and abroad complete full mouth rehabilitation in Delhi by planning in advance and grouping visits into trips. Plans with crowns and root canals but no implants can often be finished in one stay. Conventional implants usually need two trips, three to six months apart. Suitable immediate implant cases can finish in one to two months.",
+  quick: "Yes. Patients from other cities and abroad complete full mouth rehabilitation in Delhi by planning in advance and grouping visits into trips. Plans with crowns and root canals but no implants can often be finished in one stay. Conventional implants usually need two trips, three to six months apart. Suitable immediate implant cases take two visits, one to two months apart.",
   keyPoints: [
     "Planning starts before you travel, with a video consultation and your recent X-rays and photographs.",
     "The first trip covers the examination, foundation work and, where planned, implant placement.",
     "Conventional implants need about three to six months to bond with the bone before the final teeth.",
-    "In suitable cases, immediate implants with crowns take about four visits over one to two months.",
+    "In suitable cases, immediate implants and temporary crowns are placed in about 10 days, with permanent crowns fitted about one to two months later.",
     "Records, aftercare and follow-up should be agreed before you fly home."
   ],
   sections: [
@@ -52,13 +52,13 @@ const answer: Answer = {
               ],
               [
                 "Immediate implants, suitable bone",
-                "1 longer stay or 2 trips",
-                "About 4 visits over 1 to 2 months"
+                "2, one to two months apart",
+                "About 10 days (implants and temporary crowns), then about 1 week (scanning and permanent crowns)"
               ],
               [
                 "Conventional implants, simple bone",
                 "2, three to six months apart",
-                "About 5 to 7 days, then 7 to 10 days"
+                "About 1 week, then about 1 week and 4 days"
               ],
               [
                 "Full-arch implants or bone grafting",
@@ -109,7 +109,7 @@ const answer: Answer = {
       ]
     }
   ],
-  case: "A 63-year-old retired engineer living in Birmingham planned treatment around a winter visit to family in Delhi. After a video consultation and a review of his OPG, he arrived for a nine-day first trip: two extractions, four implants in the lower jaw and temporary teeth. He returned four months later for eight days, when his final implant bridge and upper crowns were fitted. His local dentist in the UK now handles his routine cleanings. This is an illustrative composite based on common presentations, not a single real patient.",
+  case: "A 63-year-old retired engineer living in Birmingham planned treatment around a winter visit to family in Delhi. After a video consultation and a review of his OPG, he arrived for a one-week first trip: two extractions, four implants in the lower jaw and temporary teeth. He returned four months later for eleven days, when his final implant bridge and upper crowns were fitted. His local dentist in the UK now handles his routine cleanings. This is an illustrative composite based on common presentations, not a single real patient.",
   see: {
     intro: "Before you travel, see a dentist locally if you have:",
     items: [
@@ -125,7 +125,7 @@ const answer: Answer = {
   faq: [
     {
       q: "Can I get dental implants and final teeth in one trip to India?",
-      a: "Sometimes. When there is enough healthy bone and no active infection, immediate implants can be placed when teeth are removed, and suitable cases are completed with crowns in about four visits over one to two months. Most conventional implants need three to six months to bond before final teeth, so two trips are usual."
+      a: "Sometimes. When there is enough healthy bone and no active infection, immediate implants can be placed when teeth are removed, implants and temporary crowns are fitted during a stay of about 10 days. Permanent crowns follow one to two months later, after scanning, in a visit of about a week. Most conventional implants need three to six months to bond before final teeth, so two trips are usual."
     },
     {
       q: "What documents should I share before my video consultation?",

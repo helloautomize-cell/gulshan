@@ -35,7 +35,7 @@ const answer: Answer = {
       h: "How is TMJ disorder diagnosed?",
       body: [
         {
-          p: "Diagnosis is mainly clinical. We ask about pain, clicking, locking and habits, then measure how wide you can open, listen to and feel the joints, press on the chewing muscles, and check how your teeth meet. An OPG (panoramic X-ray) gives an overview of both joints and rules out dental causes of pain. More detailed scans, such as CBCT or MRI, are advised only when the joint or disc needs a closer look."
+          p: "Diagnosis is mainly clinical. We ask about pain, clicking, locking and habits, then measure how wide you can open, listen to and feel the joints, press on the chewing muscles, and check how your teeth meet. An OPG (panoramic X-ray) gives an overview of both joints and rules out dental causes of pain. More detailed scans, such as CBCT or MRI, are advised only when the joint or disc needs a closer look. We arrange CBCT by referral."
         },
         {
           table: {
@@ -83,9 +83,9 @@ const answer: Answer = {
           ol: [
             "Rest the jaw: soft diet, small bites, no gum or supari, and avoid wide yawns.",
             "Warmth: warm compresses on the cheeks for 10 to 15 minutes, twice a day.",
-            "Exercises: gentle jaw exercises and posture correction, sometimes with a physiotherapist.",
+            "Exercises: gentle jaw exercises and posture correction, with referral to a physiotherapist when needed.",
             "Splint: a custom night splint if you clench or grind.",
-            "Medicine: short courses of anti-inflammatory medicine, only as prescribed.",
+            "Medicine: short courses of anti-inflammatory medicine and, where needed, a muscle relaxant, only as prescribed.",
             "Stress and sleep: stress management and better sleep habits."
           ]
         },
