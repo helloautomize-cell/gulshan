@@ -43,6 +43,11 @@ export default function Defs() {
 <symbol id="a-bite" viewBox="0 0 48 48"><path d="M7 15c5-7 29-7 34 0"/><path d="M12 13v7M19 11v8M26 11v8M33 13v7"/><path d="M7 33c5 7 29 7 34 0"/><path d="M15 35v-7M22 37v-8M29 37v-8M36 35v-7"/><path d="M22 24h4"/></symbol>
 <symbol id="a-jaw" viewBox="0 0 48 48"><circle cx="9" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><path d="M9 14c2 10 5 22 15 22s13-12 15-22"/><path d="M14 30c2 3 5 5 10 5s8-2 10-5"/><path d="M4 5l3 3M44 5l-3 3"/></symbol>
 <symbol id="a-travel" viewBox="0 0 48 48"><path d="M7 27l34-14-11 20-7-7-6 8-1-7z"/><path d="M23 26l10-13"/></symbol>
+<symbol id="a-denture" viewBox="0 0 48 48"><path d="M7 30c0-14 7-21 17-21s17 7 17 21"/><path d="M7 30h34"/><path d="M13 24v6M18 18v12M24 15v15M30 18v12M35 24v6"/><path d="M17 36v6M31 36v6M14 39h6M28 39h6"/></symbol>
+<symbol id="a-loose" viewBox="0 0 48 48"><path d="M10 28c0-11 5-17 14-17s14 6 14 17"/><path d="M10 28h28"/><path d="M16 22v6M21 18v10M27 18v10M32 22v6"/><path d="M4 20l-2 5 2 5M44 20l2 5-2 5"/><path d="M12 38c4 3 20 3 24 0"/></symbol>
+<symbol id="a-gap" viewBox="0 0 48 48"><path d="M5 14h10v16c0 5-10 5-10 0z"/><path d="M33 14h10v16c0 5-10 5-10 0z"/><path d="M19 14h10v16c0 5-10 5-10 0z" strokeDasharray="2 2.5"/><path d="M3 40h42"/><path d="M24 4v6M21 7l3 3 3-3"/></symbol>
+<symbol id="a-heal" viewBox="0 0 48 48"><circle cx="22" cy="26" r="15"/><path d="M22 16v10l7 4"/><path d="M38 5v8M34 9h8"/></symbol>
+<symbol id="a-scan" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="4"/><path d="M9 28c4-9 26-9 30 0"/><path d="M12 30v4M18 25v5M24 23v6M30 25v5M36 30v4"/><path d="M17 17h14"/></symbol>
 <symbol id="s-msg" viewBox="0 0 48 48"><path d="M8 38l3-8a16 16 0 1 1 6 6z"/><path d="M18 22h14M18 28h9"/></symbol>
 <symbol id="s-cal" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M18 29l4 4 8-8"/></symbol>
 <symbol id="s-chair" viewBox="0 0 48 48"><path d="M10 10c0 12 4 18 14 18h12"/><path d="M14 28v10M32 28v10M8 38h32"/><path d="M36 20l4-8"/><circle cx="12" cy="7" r="3"/></symbol>

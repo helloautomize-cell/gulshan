@@ -9,9 +9,14 @@ import failing from "./failing-crowns-bridges";
 import bite from "./uneven-bite-difficulty-chewing";
 import jaw from "./jaw-clicking-tmj-pain";
 import travel from "./dental-treatment-in-delhi-from-abroad";
+import dentures from "./dentures-vs-dental-implants";
+import loose from "./loose-dentures-fixed-teeth";
+import backTeeth from "./missing-back-teeth-replacement";
+import implantPain from "./dental-implant-pain-recovery";
+import opg from "./opg-scan-before-dental-implants";
 
 /** Published answer pages, in the order they appear on /answers/. Add new pages here. */
-export const ANSWERS: Answer[] = [fullMouth, implants, rootCanal, smile, braces, worn, failing, bite, jaw, travel];
+export const ANSWERS: Answer[] = [fullMouth, implants, rootCanal, smile, braces, worn, failing, bite, jaw, travel, dentures, loose, backTeeth, implantPain, opg];
 export const answer = (slug: string) => ANSWERS.find((a) => a.slug === slug);
 
 /**
