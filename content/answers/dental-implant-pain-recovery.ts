@@ -116,7 +116,7 @@ const answer: Answer = {
       "h": "How long until I get my final tooth?",
       "body": [
         {
-          "p": "With conventional healing, most implants need about three to four months in the lower jaw and four to six months in the upper jaw before the crown is fitted. Grafted sites may need longer. When there is enough healthy bone and no infection, immediate implants can be placed at the time of extraction. Temporary teeth are not fitted on the day of surgery; they are delivered about three days later. Full mouth cases treated this way are usually completed in two visits, one to two months apart: about 10 days for implants and temporary crowns, then about a week for scanning and permanent crowns. Our guide on [whether you can have implants](/answers/dental-implants-am-i-suitable) covers the factors that decide timing, and our page on the [cost of dental implants in Delhi](/answers/dental-implant-cost-delhi) explains how the fee is staged."
+          "p": "With conventional healing, most implants need about three to four months in the lower jaw and four to six months in the upper jaw before the crown is fitted. Grafted sites may need longer. When there is enough healthy bone and no infection, immediate implants can be placed at the time of extraction. Temporary teeth are not fitted on the day of surgery; they take about three days to deliver. Full mouth cases treated this way are usually completed in about four visits over one to two months. Our guide on [whether you can have implants](/answers/dental-implants-am-i-suitable) covers the factors that decide timing, and our page on the [cost of dental implants in Delhi](/answers/dental-implant-cost-delhi) explains how the fee is staged."
         }
       ]
     }
