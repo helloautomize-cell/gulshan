@@ -48,6 +48,8 @@ export default function Defs() {
 <symbol id="a-gap" viewBox="0 0 48 48"><path d="M5 14h10v16c0 5-10 5-10 0z"/><path d="M33 14h10v16c0 5-10 5-10 0z"/><path d="M19 14h10v16c0 5-10 5-10 0z" strokeDasharray="2 2.5"/><path d="M3 40h42"/><path d="M24 4v6M21 7l3 3 3-3"/></symbol>
 <symbol id="a-heal" viewBox="0 0 48 48"><circle cx="22" cy="26" r="15"/><path d="M22 16v10l7 4"/><path d="M38 5v8M34 9h8"/></symbol>
 <symbol id="a-scan" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="4"/><path d="M9 28c4-9 26-9 30 0"/><path d="M12 30v4M18 25v5M24 23v6M30 25v5M36 30v4"/><path d="M17 17h14"/></symbol>
+<symbol id="a-broken" viewBox="0 0 48 48"><path d="M14 10c4-2 7-1 10 1 3-2 6-3 10-1 5 3 4 11 2 17-1 4-2 9-3 12-1 3-4 3-4-1l-1-7c0-2-3-2-3 0l-1 7c0 4-3 4-4 1-1-3-2-8-3-12-2-6-5-14-3-17z"/><path d="M26 10l-4 7 5 4-4 8"/></symbol>
+<symbol id="a-wisdom" viewBox="0 0 48 48"><path d="M6 36c4-4 8-6 14-6h22"/><path d="M12 30c0-7 3-11 8-11s8 4 8 11"/><path d="M16 24c1-3 3-4 5-4"/><path d="M32 22c2-6 6-9 11-8"/><path d="M33 14l2 5M39 12l-1 5"/></symbol>
 <symbol id="s-msg" viewBox="0 0 48 48"><path d="M8 38l3-8a16 16 0 1 1 6 6z"/><path d="M18 22h14M18 28h9"/></symbol>
 <symbol id="s-cal" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M18 29l4 4 8-8"/></symbol>
 <symbol id="s-chair" viewBox="0 0 48 48"><path d="M10 10c0 12 4 18 14 18h12"/><path d="M14 28v10M32 28v10M8 38h32"/><path d="M36 20l4-8"/><circle cx="12" cy="7" r="3"/></symbol>
